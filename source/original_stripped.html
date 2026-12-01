@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMD 家庭牵伸指导</title>
+<style>
+:root{
+  --bg:#F2EFE9;
+  --bg-deep:#EAE5DC;
+  --card:#FFFFFF;
+  --card-soft:#FBF9F5;
+  --ink:#2B3336;
+  --ink2:#5B6569;
+  --ink3:#8B9397;
+  --line:#E3DDD3;
+  --line2:#EFEAE2;
+  --brand:#2F6E6A;
+  --brand-deep:#245854;
+  --brand-soft:#DEEBE8;
+  --accent:#C97F52;
+  --accent-soft:#F7E8DB;
+  --ok:#5A8A62;
+  --ok-soft:#E5EFE4;
+  --warn:#B85F55;
+  --warn-soft:#F7E4E1;
+  --figure:#DAD4C9;
+  --shadow:0 1px 2px rgba(70,60,45,.05), 0 8px 24px rgba(70,60,45,.07);
+  --shadow-sm:0 1px 2px rgba(70,60,45,.05), 0 3px 10px rgba(70,60,45,.05);
+}
+body.night{
+  --bg:#1D2325;
+  --bg-deep:#181D1F;
+  --card:#262E30;
+  --card-soft:#2B3436;
+  --ink:#E3E6E6;
+  --ink2:#A7B1B3;
+  --ink3:#7C878A;
+  --line:#394345;
+  --line2:#323B3D;
+  --brand:#6FB2AB;
+  --brand-deep:#8CC9C2;
+  --brand-soft:#2A3C3A;
+  --accent:#E0A176;
+  --accent-soft:#3A2E25;
+  --ok:#8DC194;
+  --ok-soft:#28362A;
+  --warn:#E08D81;
+  --warn-soft:#392927;
+  --figure:#394345;
+  --shadow:0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.3);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.2), 0 3px 10px rgba(0,0,0,.2);
+}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+  font-size:15px;
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:.01em;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;border:none;background:none;cursor:pointer}
+h1,h2,h3,h4{font-weight:700;line-height:1.4;letter-spacing:0}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1560px;margin:0 auto;padding:13px 24px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  background:var(--brand-soft);
+  display:flex;align-items:center;justify-content:center;
+}
+.brand-mark svg{display:block}
+.brand h1{font-size:18px;color:var(--ink);white-space:nowrap}
+.brand p{font-size:12.5px;color:var(--ink3);line-height:1.4}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.progress-pill{
+  display:flex;align-items:center;gap:9px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;font-size:13px;color:var(--ink2);box-shadow:var(--shadow-sm);
+}
+.progress-pill b{color:var(--brand);font-size:14px}
+.bar{width:74px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .3s}
+.btn{
+  border:1px solid var(--line);background:var(--card);border-radius:10px;
+  padding:7px 14px;font-size:13.5px;color:var(--ink2);box-shadow:var(--shadow-sm);
+  transition:.16s;
+}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep)}
+
+/* ---------- 布局 ---------- */
+.layout{
+  max-width:1560px;margin:0 auto;padding:20px 24px 60px;
+  display:grid;grid-template-columns:236px 322px minmax(0,1fr);gap:20px;  align-items:start;
+}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);
+}
+.sticky{position:sticky;top:84px}
+
+/* ---------- 左：目录 ---------- */
+.nav{padding:14px 12px 18px}
+.nav-group+.nav-group{margin-top:16px}
+.nav-group h3{
+  font-size:11.5px;letter-spacing:.14em;color:var(--ink3);
+  padding:0 10px 7px;font-weight:700;
+}
+.nav-item{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  padding:8px 10px;border-radius:10px;font-size:14px;color:var(--ink2);
+  transition:.14s;line-height:1.5;
+}
+.nav-item:hover{background:var(--card-soft);color:var(--ink)}
+.nav-item.active{background:var(--brand-soft);color:var(--brand-deep);font-weight:700}
+.nav-item .dot{
+  width:19px;height:19px;border-radius:6px;flex:none;
+  background:var(--line2);color:var(--ink3);
+  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.nav-item.active .dot{background:var(--brand);color:#fff}
+.nav-item .nm{min-width:0}
+
+/* ---------- 中：人体图 ---------- */
+.map{padding:14px 16px 16px}
+.map-tabs{display:flex;gap:6px;background:var(--bg-deep);padding:4px;border-radius:11px;margin-bottom:12px}
+.map-tabs button{
+  flex:1;padding:7px 0;border-radius:8px;font-size:13.5px;color:var(--ink2);transition:.16s;
+}
+.map-tabs button.on{background:var(--card);color:var(--brand);font-weight:700;box-shadow:var(--shadow-sm)}
+.map-stage{position:relative}
+#bodySvg{width:100%;height:calc(100vh - 320px);min-height:420px;max-height:620px;display:block}
+.figure-img{pointer-events:none}
+.zone{
+  fill:var(--brand);fill-opacity:.13;stroke:var(--brand);stroke-opacity:.34;
+  stroke-width:1.1;stroke-dasharray:3 3;cursor:pointer;
+  transition:fill-opacity .16s,stroke-opacity .16s;
+}
+.zone:hover{fill-opacity:.28;stroke-opacity:.85}
+.zone.active{fill:var(--accent);fill-opacity:.4;stroke:var(--accent);stroke-opacity:1;stroke-dasharray:none;stroke-width:1.5}
+.znum{pointer-events:none}
+.znum circle{fill:var(--brand);fill-opacity:.85;stroke:none}
+.znum text{
+  fill:#fff;font-size:9.5px;font-weight:700;text-anchor:middle;
+  dominant-baseline:central;font-family:inherit;
+}
+body.night .znum text{fill:#1D2325}
+.znum.on circle{fill:var(--accent)}
+#tip{
+  position:absolute;pointer-events:none;z-index:5;
+  background:var(--ink);color:var(--card);
+  padding:5px 10px;border-radius:8px;font-size:12.5px;white-space:nowrap;
+  opacity:0;transform:translate(0,-130%);transition:opacity .12s;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+#tip.show{opacity:1}
+.map-stage .figure-img{opacity:.98}
+body.night .map-stage{background:#1A2123;border-radius:14px;padding:6px}
+body.night .map-stage .figure-img{filter:brightness(.72) saturate(1.15);opacity:.92}
+.map-hint{
+  margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+  font-size:11.5px;color:var(--ink3);line-height:1.55;
+}
+.map{display:flex;flex-direction:column}
+.map-stage{flex:0 0 auto}
+
+/* ---------- 右：详情 ---------- */
+.detail{padding:26px 30px 34px;min-height:520px}
+.detail>*{max-width:920px}
+.d-head{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
+.badge-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.badge{
+  display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--accent-soft);color:var(--accent);letter-spacing:.02em;
+}
+.badge.calm{background:var(--brand-soft);color:var(--brand)}
+.d-head h2{font-size:23px;color:var(--ink);margin-bottom:5px}
+.alias{font-size:14px;color:var(--ink3)}
+.sec{margin-bottom:22px}
+.sec-t{
+  font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--ink3);
+  margin-bottom:9px;display:flex;align-items:center;gap:8px;
+}
+.sec-t::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--brand);opacity:.7}
+.sec p{color:var(--ink2)}
+.sec p+p{margin-top:8px}
+.lead{font-size:15.5px;color:var(--ink);line-height:1.85}
+
+.angle-box{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  background:var(--brand-soft);border-radius:12px;padding:13px 18px;
+}
+.angle-box span{font-size:13px;color:var(--brand-deep);opacity:.85}
+.angle-box b{font-size:21px;color:var(--brand-deep);letter-spacing:.01em}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note-card{border-radius:12px;padding:13px 16px;font-size:14px;line-height:1.75}
+.note-card h4{font-size:13px;margin-bottom:5px;letter-spacing:.02em}
+.note-card ul{list-style:none;color:var(--ink2)}
+.note-card li{position:relative;padding-left:14px;margin-top:4px}
+.note-card li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+.ok-card{background:var(--ok-soft);color:var(--ok)}
+.ok-card ul{color:var(--ink2)}
+.warn-card{background:var(--warn-soft);color:var(--warn)}
+.warn-card ul{color:var(--ink2)}
+
+/* 方法卡 */
+.methods{margin-top:6px}
+.m-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.m-tab{
+  padding:7px 15px;border-radius:10px;border:1px solid var(--line);
+  font-size:13.5px;color:var(--ink2);background:var(--card-soft);transition:.15s;
+}
+.m-tab:hover{border-color:var(--brand);color:var(--brand)}
+.m-tab.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+body.night .m-tab.on{color:#12201F}
+.m-body{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--card-soft)}
+.m-pos{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;font-size:14px;color:var(--ink2);margin-bottom:16px;
+}
+.m-pos b{color:var(--brand);flex:none;font-size:13px;font-weight:700;padding-top:1px}
+.steps{list-style:none;counter-reset:s}
+.steps li{
+  counter-increment:s;position:relative;padding-left:34px;margin-bottom:11px;
+  color:var(--ink2);font-size:14.5px;line-height:1.8;
+}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:2px;
+  width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand-deep);
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.m-dose{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--line);
+}
+.m-dose .lab{font-size:12.5px;color:var(--ink3);letter-spacing:.06em}
+.chip{
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:4px 13px;font-size:13.5px;color:var(--brand-deep);font-weight:700;
+}
+.m-note{
+  margin-top:13px;font-size:13.5px;color:var(--ink2);
+  background:var(--accent-soft);border-radius:10px;padding:10px 15px;line-height:1.75;
+}
+.m-note b{color:var(--accent)}
+.m-note.plain{background:var(--card);border:1px solid var(--line2)}
+.m-note.plain b{color:var(--brand)}
+
+.tips{list-style:none}
+.tips li{position:relative;padding-left:20px;margin-bottom:7px;color:var(--ink2);font-size:14px}
+.tips li::before{
+  content:"";position:absolute;left:4px;top:.66em;width:6px;height:6px;
+  border-radius:50%;background:var(--brand);opacity:.6;
+}
+.mark{
+  display:flex;align-items:center;gap:14px;margin-top:4px;padding:12px 16px;
+  border:1px dashed var(--line);border-radius:12px;background:var(--card-soft);flex-wrap:wrap;
+}
+.mark-btn{
+  display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--ink2);
+  transition:.16s;box-shadow:var(--shadow-sm);
+}
+.mark-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mark-btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.mark-btn .tick{
+  width:16px;height:16px;border-radius:5px;border:1.5px solid currentColor;
+  display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;
+}
+.mark-btn.done .tick{background:var(--ok);border-color:var(--ok);color:#fff}
+body.night .mark-btn.done .tick{color:#1D2325}
+.mark>span{font-size:13px;color:var(--ink3)}
+
+.src{
+  margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--ink3);line-height:1.7;
+}
+/* 阶段卡 */
+.stage{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card-soft)}
+.stage+.stage{margin-top:14px}
+.stage-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.stage-h h4{font-size:16px;color:var(--ink)}
+.stage-h .yr{font-size:12.5px;color:var(--ink3);background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:999px}
+.kv{display:grid;grid-template-columns:76px 1fr;gap:7px 14px;font-size:14px;align-items:start}
+.kv dt{color:var(--ink3);font-size:13px;padding-top:1px}
+.kv dd{color:var(--ink2)}
+
+/* 计时器 */
+
+/* ===== 视频示范区 ===== */
+.vbox{position:relative;margin:0 0 12px;border-radius:12px;overflow:hidden;
+  background:#0e1416;box-shadow:var(--shadow-sm)}
+.vbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1416}
+.vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  gap:10px;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;font-size:15px;
+  background:linear-gradient(rgba(8,14,16,.18),rgba(8,14,16,.52));transition:background .18s}
+.vplay:hover{background:linear-gradient(rgba(8,14,16,.1),rgba(8,14,16,.42))}
+.vplay:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.vplay-ico{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;background:rgba(255,255,255,.92);color:#12262b;
+  font-size:22px;line-height:1;padding-left:4px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.vplay-txt{text-shadow:0 1px 6px rgba(0,0,0,.7);font-weight:600;letter-spacing:.5px}
+.vtip{font-size:12.5px;color:var(--ink3);margin:-6px 0 12px;line-height:1.5}
+body.night .vbox{box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--line)}
+@media print{.vbox,.vtip{display:none}}
+.timer-wrap{position:fixed;right:26px;bottom:26px;z-index:60}
+.timer-btn{
+  width:56px;height:56px;border-radius:18px;background:var(--brand);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(47,110,106,.32);transition:.18s;
+}
+.timer-btn:hover{transform:translateY(-2px)}
+body.night .timer-btn{color:#12201F}
+.timer-panel{
+  position:absolute;right:0;bottom:70px;width:248px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);padding:18px;display:none;
+}
+.timer-panel.open{display:block}
+.timer-panel h4{font-size:12.5px;color:var(--ink3);letter-spacing:.1em;margin-bottom:12px;font-weight:700}
+.timer-face{
+  font-size:44px;font-weight:700;color:var(--brand);text-align:center;
+  font-variant-numeric:tabular-nums;line-height:1;margin-bottom:14px;letter-spacing:.02em;
+}
+.timer-face.run{color:var(--accent)}
+.timer-face.hit{animation:blink .45s ease-in-out 6}
+@keyframes blink{50%{opacity:.2}}
+.timer-presets{display:flex;gap:7px;margin-bottom:12px}
+.timer-presets button{
+  flex:1;padding:7px 0;border-radius:9px;border:1px solid var(--line);
+  font-size:13px;color:var(--ink2);background:var(--card-soft);transition:.15s;
+}
+.timer-presets button.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:700}
+.timer-ctrl{display:flex;gap:8px}
+.timer-ctrl button{flex:1;padding:9px 0;border-radius:10px;font-size:14px;transition:.15s}
+.timer-ctrl .go{background:var(--brand);color:#fff;font-weight:700}
+body.night .timer-ctrl .go{color:#12201F}
+.timer-ctrl .rst{border:1px solid var(--line);color:var(--ink2)}
+.timer-tip{margin-top:11px;font-size:12px;color:var(--ink3);line-height:1.6}
+
+@media (max-width:1240px){
+  .layout{grid-template-columns:210px 278px minmax(0,1fr);gap:16px;padding:18px 16px 60px}
+  .detail{padding:22px 22px 30px}
+}
+@media (max-width:1020px){
+  .layout{grid-template-columns:1fr;gap:16px}
+  .sticky{position:static}
+  .two{grid-template-columns:1fr}
+}
+@media print{
+  .topbar,.nav,.map,.timer-wrap,.mark,.m-tabs{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .detail{border:none;box-shadow:none;padding:0}
+  .m-body{background:#fff}
+  body{background:#fff}
+}
+
+/* ===== 圈内肌肉图（选中才显示）===== */
+.zlens{opacity:0;pointer-events:none;transition:opacity .2s ease}
+.zone.active + .zlens{opacity:1}
+.zlens-halo{fill:none;stroke:#fff;stroke-width:3.6;stroke-opacity:.92}
+.zlens-ring{fill:none;stroke:var(--accent);stroke-width:1.8}
+body.night .zlens-img{filter:brightness(.86) saturate(1.06)}
+body.night .zlens-halo{stroke:#1B2224;stroke-opacity:.9}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 3c0 5 8 5 8 9s-8 4-8 9" fill="none" stroke="#2F6E6A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="#C97F52" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9.4 7h5.2M9.4 17h5.2M9 12h6" stroke="#2F6E6A" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+      <div>
+        <h1>DMD 家庭牵伸指导</h1>
+        <p>杜氏肌营养不良 · 每天几分钟，把关节守住</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="progress-pill">
+        <span>今日完成</span>
+        <b id="progText">0 / 7</b>
+        <div class="bar"><i id="progBar"></i></div>
+      </div>
+      <button class="btn" id="btnPrint">打印这一页</button>
+      <button class="btn" id="btnNight">夜间模式</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="panel nav sticky">
+    <div class="nav-group">
+      <h3>开始之前</h3>
+      <button class="nav-item" data-id="principles"><span class="dot">·</span><span class="nm">通用原则与频率</span></button>
+      <button class="nav-item" data-id="stages"><span class="dot">·</span><span class="nm">按病程阶段调整</span></button>
+    </div>
+    <div class="nav-group">
+      <h3>下肢</h3>
+      <button class="nav-item" data-id="achilles"><span class="dot">1</span><span class="nm">跟腱 / 小腿三头肌</span></button>
+      <button class="nav-item" data-id="hamstring"><span class="dot">2</span><span class="nm">腘绳肌（大腿后侧）</span></button>
+      <button class="nav-item" data-id="knee"><span class="dot">3</span><span class="nm">膝关节伸展（腘窝）</span></button>
+      <button class="nav-item" data-id="quad"><span class="dot">4</span><span class="nm">大腿前侧 / 屈膝</span></button>
+      <button class="nav-item" data-id="hipflex"><span class="dot">5</span><span class="nm">髋屈肌群（髂腰肌）</span></button>
+    </div>
+    <div class="nav-group">
+      <h3>上肢</h3>
+      <button class="nav-item" data-id="wrist"><span class="dot">6</span><span class="nm">手腕与手指</span></button>
+      <button class="nav-item" data-id="forearm"><span class="dot">7</span><span class="nm">前臂旋后</span></button>
+    </div>
+  </aside>
+
+  <section class="panel map sticky">
+    <div class="map-tabs">
+      <button class="on" data-view="front">正面</button>
+      <button data-view="back">背面</button>
+    </div>
+    <div class="map-stage">
+      <svg id="bodySvg" viewBox="0 0 320 707" aria-label="牵伸部位示意图">
+        <defs>
+          <clipPath id="zc_hipflex"><circle cx="130" cy="336" r="44"/></clipPath>
+          <clipPath id="zc_quad"><circle cx="116" cy="407" r="49"/></clipPath>
+          <clipPath id="zc_forearm"><circle cx="47" cy="260" r="44"/></clipPath>
+          <clipPath id="zc_wrist"><circle cx="48" cy="344" r="44"/></clipPath>
+          <clipPath id="zc_hamstring"><circle cx="111" cy="405" r="51"/></clipPath>
+          <clipPath id="zc_knee"><circle cx="104" cy="483" r="44"/></clipPath>
+          <clipPath id="zc_achilles"><circle cx="99" cy="570" r="52"/></clipPath>
+        </defs>
+        <!-- 正面底图（内嵌，离线可用） -->
+        <image id="imgFront" class="figure-img" href="data:<B64>" xlink:href="data:<B64>"
+               x="0" y="0" width="320" height="707" preserveAspectRatio="xMidYMid meet"/>
+        <!-- 背面底图 -->
+        <image id="imgBack" class="figure-img" href="data:<B64>" xlink:href="data:<B64>"
+               x="0" y="0" width="320" height="707" preserveAspectRatio="xMidYMid meet"
+               style="display:none"/>
+
+        <!-- 热区：正面 -->
+        <g id="gFront">
+          <ellipse class="zone" data-id="hipflex" cx="130" cy="336" rx="22" ry="16"/>
+          <g class="zlens"><circle class="zlens-halo" cx="130" cy="336" r="45.8"/><image class="zlens-img" clip-path="url(#zc_hipflex)" x="86" y="292" width="88" height="88" preserveAspectRatio="xMidYMid slice" href="data:<B64>"/><circle class="zlens-ring" cx="130" cy="336" r="44"/></g>
+          <ellipse class="zone" data-id="quad" cx="116" cy="407" rx="24" ry="58"/>
+          <g class="zlens"><circle class="zlens-halo" cx="116" cy="407" r="50.8"/><image class="zlens-img" clip-path="url(#zc_quad)" x="67" y="358" width="98" height="98" preserveAspectRatio="xMidYMid slice" href="data:<B64>"/><circle class="zlens-ring" cx="116" cy="407" r="49"/></g>
+          <ellipse class="zone" data-id="forearm" cx="47" cy="260" rx="17" ry="40"/>
+          <g class="zlens"><circle class="zlens-halo" cx="47" cy="260" r="45.8"/><image class="zlens-img" clip-path="url(#zc_forearm)" x="3" y="216" width="88" height="88" preserveAspectRatio="xMidYMid slice" href="data:<B64>"/><circle class="zlens-ring" cx="47" cy="260" r="44"/></g>
+          <ellipse class="zone" data-id="wrist" cx="48" cy="344" rx="17" ry="34"/>
+          <g class="zlens"><circle class="zlens-halo" cx="48" cy="344" r="45.8"/><image class="zlens-img" clip-path="url(#zc_wrist)" x="4" y="300" width="88" height="88" preserveAspectRatio="xMidYMid slice" href="data:<B64>"/><circle class="zlens-ring" cx="48" cy="344" r="44"/></g>
+          <g class="znum" data-for="hipflex"><circle cx="92" cy="310" r="11"/><text x="92" y="310">5</text></g>
+          <g class="znum" data-for="quad"><circle cx="75" cy="407" r="11"/><text x="75" y="407">4</text></g>
+          <g class="znum" data-for="forearm"><circle cx="80" cy="260" r="11"/><text x="80" y="260">7</text></g>
+          <g class="znum" data-for="wrist"><circle cx="81" cy="344" r="11"/><text x="81" y="344">6</text></g>
+        </g>
+        <!-- 热区：背面 -->
+        <g id="gBack" style="display:none">
+          <ellipse class="zone" data-id="hamstring" cx="111" cy="405" rx="28" ry="60"/>
+          <g class="zlens"><circle class="zlens-halo" cx="111" cy="405" r="52.8"/><image class="zlens-img" clip-path="url(#zc_hamstring)" x="60" y="354" width="102" height="102" preserveAspectRatio="xMidYMid slice" href="data:<B64>"/><circle class="zlens-ring" cx="111" cy="405" r="51"/></g>
+          <ellipse class="zone" data-id="knee" cx="104" cy="483" rx="19" ry="19"/>
+          <g class="zlens"><circle class="zlens-halo" cx="104" cy="483" r="45.8"/><image class="zlens-img" clip-path="url(#zc_knee)" x="60" y="439" width="88" height="88" preserveAspectRatio="xMidYMid slice" href="data:<B64>"/><circle class="zlens-ring" cx="104" cy="483" r="44"/></g>
+          <ellipse class="zone" data-id="achilles" cx="99" cy="570" rx="25" ry="70"/>
+          <g class="zlens"><circle class="zlens-halo" cx="99" cy="570" r="53.8"/><image class="zlens-img" clip-path="url(#zc_achilles)" x="47" y="518" width="104" height="104" preserveAspectRatio="xMidYMid slice" href="data:<B64>"/><circle class="zlens-ring" cx="99" cy="570" r="52"/></g>
+          <g class="znum" data-for="hamstring"><circle cx="66" cy="405" r="11"/><text x="66" y="405">2</text></g>
+          <g class="znum" data-for="knee"><circle cx="68" cy="483" r="11"/><text x="68" y="483">3</text></g>
+          <g class="znum" data-for="achilles"><circle cx="57" cy="570" r="11"/><text x="57" y="570">1</text></g>
+        </g>
+      </svg>
+      <div id="tip"></div>
+    </div>
+    <p class="map-hint">
+      线条图只用来指示牵伸部位的大致位置，不是解剖图。
+      色块只标在一侧作示意，实际上左右两侧都要做。
+      点图上的色块，或者点左边的名字，右边就会显示具体做法。
+    </p>
+  </section>
+
+  <section class="panel detail" id="detail"></section>
+
+</main>
+
+<div class="timer-wrap">
+  <div class="timer-panel" id="timerPanel">
+    <h4>牵伸计时器</h4>
+    <div class="timer-face" id="timerFace">5</div>
+    <div class="timer-presets" id="timerPresets">
+      <button class="on" data-sec="5">5 秒</button>
+      <button data-sec="10">10 秒</button>
+      <button data-sec="30">30 秒</button>
+    </div>
+    <div class="timer-ctrl">
+      <button class="go" id="timerGo">开始</button>
+      <button class="rst" id="timerRst">归零</button>
+    </div>
+    <p class="timer-tip">常说的「保持 5 秒」，就是这个停顿。到点会闪一下，不用一直盯着数字数。</p>
+  </div>
+  <button class="timer-btn" id="timerBtn" title="牵伸计时器">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+/* =========================================================
+   DMD 家庭牵伸指导 — 数据与交互
+   内容为家庭康复训练参考
+   ========================================================= */
+
+const SRC_DOC = '家庭康复训练参考';
+const SRC_CHARD = '家庭康复训练参考';
+
+
+/* ===== 视频示范区 ===== */
+var VDATA = {
+  "achilles_gastroc":"<B64>",
+  "achilles_soleus":"<B64>",
+  "hamstring_knee_flex":"<B64>",
+  "hamstring_hip90":"<B64>",
+  "hamstring_flex":"<B64>",
+  "knee_passive":"<B64>",
+  "quad_prone":"<B64>",
+  "hipfix_post":"<B64>",
+  "hipfix_itb":"<B64>",
+  "hipfix_lunge":"<B64>",
+  "forearm_passive":"<B64>"
+};
+var VPOSTER = {
+  "achilles_gastroc":"<B64>",
+  "achilles_soleus":"<B64>",
+  "hamstring_knee_flex":"<B64>",
+  "hamstring_hip90":"<B64>",
+  "hamstring_flex":"<B64>",
+  "knee_passive":"<B64>",
+  "quad_prone":"<B64>",
+  "hipfix_post":"<B64>",
+  "hipfix_itb":"<B64>",
+  "hipfix_lunge":"<B64>",
+  "forearm_passive":"<B64>"
+};
+/* zone id → {方法序号: video key}（与页面上的方法顺序严格对应，改顺序必须同步改这里） */
+var VMAP = {
+"achilles": {
+"0": "achilles_gastroc",
+"1": "achilles_soleus"
+},
+"hamstring": {
+"0": "hamstring_knee_flex",
+"1": "hamstring_hip90",
+"2": "hamstring_flex"
+},
+"knee": {
+"0": "knee_passive"
+},
+"quad": {
+"0": "quad_prone"
+},
+"hipflex": {
+"0": "hipfix_post",
+"1": "hipfix_itb",
+"2": "hipfix_lunge"
+},
+"forearm": {
+"0": "forearm_passive"
+}
+};
+
+/* base64 → Blob URL。按下播放时才做，页面加载阶段完全不碰这几十 MB。
+   否则 iOS Safari 打开时会因一次性解析巨大 data URI 而卡住甚至白屏。 */
+var _vurl = {};
+function videoURL(key){
+  if (_vurl[key]) return _vurl[key];
+  var b64 = VDATA[key];
+  if (!b64) return "";
+  var bin = atob(b64);
+  var u8  = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  _vurl[key] = URL.createObjectURL(new Blob([u8], {type:"video/mp4"}));
+  return _vurl[key];
+}
+function videoHTML(zoneId, mi){
+  var m = (VMAP[zoneId] || {});
+  var key = m[mi];
+  if (!key) return "";
+  return '<div class="vbox" data-v="'+key+'">'
+       +   '<video preload="none" playsinline controls'
+       +         ' poster="data:image/webp;base64,'+(VPOSTER[key]||'')+'"></video>'
+       +   '<button class="vplay" type="button" aria-label="播放这个动作的示范视频">'
+       +     '<span class="vplay-ico">▶</span><span class="vplay-txt">看示范动作</span>'
+       +   '</button>'
+       + '</div>'
+       + '<p class="vtip">视频由本院治疗师示范拍摄，跟着做之前先看一遍。手机上可以直接点这里播放。</p>';
+}
+document.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('.vplay') : null;
+  if (!btn) return;
+  var box = btn.parentNode;
+  var key = box.getAttribute('data-v');
+  var v   = box.querySelector('video');
+  if (!v) return;
+  var url = videoURL(key);
+  if (!url) return;
+  v.src = url;
+  v.load();
+  var p = v.play();
+  if (p && p.catch) p.catch(function(){});   /* iOS 低电量模式会拒绝自动播放 */
+  btn.style.display = 'none';
+});
+
+const DATA = [
+  { id:'principles', kind:'principle' },
+  { id:'stages', kind:'stage' },
+
+  {
+    id:'achilles', kind:'zone', no:'1',
+    title:'跟腱与小腿三头肌',
+    alias:'小腿肚子那块肉 + 脚后跟后面那条粗筋',
+    badge:'最高优先级', hot:true,
+    why:'跟腱是最容易变紧、也最影响走路的地方。它一短，孩子就会踮着脚走、脚后跟落不下去，膝盖和髋也会跟着出问题。所以这条要排在最前面。',
+    signal:'走路时脚后跟先抬起来、只用前脚掌着地；观察孩子蹲下时脚跟离不离地；用手把脚背往上勾，感觉比同龄孩子紧、勾不动。',
+    angle:'踝关节背伸 15°',
+    feels:['跟腱和小腿肚有明显牵拉感，但孩子能接受、能忍住','牵完放松下来，没有持续的疼痛'],
+    bads:['孩子躲、哭、拒绝配合——说明力度大了','牵的时候把脚踝悬空、着力点压在脚后跟上','一压一松地弹振式牵伸'],
+    note:'这是最优先的部位。下面几种方法可以搭配着用，但不要在一次里全部做完。',
+    methods:[
+      {
+        tab:'被动牵伸 · 腓肠肌',
+        pos:'孩子仰卧躺平，双脚摆正（脚尖朝上，不内八也不外八）',
+        steps:[
+          '一只手托住孩子的小腿，另一只手握住脚后跟，顺着方向先把脚跟往远拉——这一步是先把跟腱拉长。',
+          '再用手掌抵住前脚掌，把脚背慢慢往小腿方向推（勾脚背）。',
+          '推到「第一个阻力点」就停住：刚感觉到阻力、还没到疼的位置。孩子能接受的话，可以再往前一点点到第二个阻力点。',
+          '停住 30 秒 → 慢慢放回原位 → 再抬起来，重复。'
+        ],
+        dose:['保持 30 秒 / 次','5 次左右','左右脚交替'],
+        note:'全程用力要轻柔、持续，速度按平时动作的速度来，别快。',
+        src: SRC_DOC
+      },
+      {
+        tab:'被动牵伸 · 比目鱼肌',
+        pos:'孩子趴着（俯卧），要牵的那条腿屈膝 90°',
+        steps:[
+          '一只手固定住小腿，不让它乱晃。',
+          '另一只手握住脚后跟和脚掌，顺着方向往下按压，把小腿拉长。',
+          '感觉小腿深处（比目鱼肌的位置）被拉长就停住，保持住不动。'
+        ],
+        dose:['保持 30 秒 / 次','5 次左右','左右交替'],
+        note:'比目鱼肌藏在腓肠肌下面。只有把膝盖弯起来，这一条才牵得到——直着腿是牵不到它的。',
+        src: SRC_DOC
+      },
+      {
+        tab:'主动 / 自助 · 斜板站立',
+        pos:'孩子站立，双脚踩在 12°~30° 的斜板上（角度按孩子的脚踝条件选），手扶墙或栏杆',
+        steps:[
+          '脚跟踩在斜板低处、尽量踩实，脚尖朝前。',
+          '身体站直，感受小腿后面被拉长。',
+          '累了就休息，不要硬撑。'
+        ],
+        dose:['约 30 分钟','每天 1~2 次'],
+        note:'适合家长没时间长期帮孩子做被动牵伸的时候。孩子能自己完成，但要在大人看护下做。',
+        src: SRC_DOC
+      },
+      {
+        tab:'主动静力 · 弓步压后腿',
+        pos:'孩子站立，手扶墙或栏杆保持平衡',
+        steps:[
+          '把一条腿慢慢向后伸，前脚掌着地。',
+          '前腿膝盖弯曲，后腿的脚后跟尽量贴住地面，膝盖保持绷直。',
+          '维持不动，不需要来回晃。'
+        ],
+        dose:['单次维持 1 分钟','左右交替'],
+        note:'后伸的那只脚不要离前脚太远或太近，大约相隔 1~2 个脚长最合适。',
+        src: SRC_CHARD
+      }
+    ],
+    tips:[
+      '牵之前先让孩子泡个热水脚，肌肉放松了更好牵，孩子也不那么抗拒。',
+      '每天做，比一周集中做一次有效得多。',
+      '晚上按康复师的要求戴踝足矫形器（AFO），能帮着把白天的效果留住。'
+    ]
+  },
+
+  {
+    id:'hamstring', kind:'zone', no:'2',
+    title:'腘绳肌',
+    alias:'大腿后面那一整条肌肉',
+    badge:'早期就要开始',
+    why:'腘绳肌在病程早期就可能变紧。它一短，孩子抬腿的幅度就变小、腿伸不直，坐下时膝盖后面发紧，走路和转移都会更费力。',
+    signal:'让孩子躺平抬腿，抬起来的幅度明显比同龄孩子小；膝盖后方（腘窝）牵拉感很强；坐着往前够脚够不到。',
+    angle:'膝盖伸直的情况下，屈髋能到 90°',
+    feels:['腘窝（膝盖后面）有明显的牵拉感，但还忍得住','牵完腿是松的，不是疼的'],
+    bads:['牵的时候屈着膝——这样根本牵不到大腿后侧','为了够到更大角度去压膝盖、猛推后背','已经超过孩子能接受的程度了还在加力'],
+    methods:[
+      {
+        tab:'被动牵伸 · 伸膝屈髋',
+        pos:'孩子仰卧，双腿自然伸直',
+        steps:[
+          '站在孩子要牵的那条腿一侧。',
+          '一只手托住孩子的脚踝，把整条腿从床面抬起来。',
+          '另一只手轻轻放在膝盖上，只做引导，不要往下压膝盖。',
+          '抬到极限位置后停住，在这个位置上做有弹性、幅度很小的牵伸。',
+          '停 30 秒左右 → 放回床面 → 再抬起来，重复。'
+        ],
+        dose:['保持 30 秒 / 次','5 次左右','左右交替'],
+        note:'全程膝盖必须伸直。弯着膝盖抬腿，牵的是别的地方，等于白做。速度放慢，不要一抬到底。',
+        src: SRC_CHARD
+      },
+      {
+        tab:'被动牵伸 · 屈髋 90° 后抬小腿',
+        pos:'孩子仰卧，双腿自然伸直',
+        steps:[
+          '把孩子的髋部弯到 90°，用一只手把膝盖稳住，不让它跑。',
+          '另一只手慢慢抬起小腿。',
+          '抬到大腿后侧出现明显拉伸感就停住，保持住。'
+        ],
+        dose:['保持 30 秒 / 次','5 次左右','左右交替'],
+        note:'和上一个动作目标一样，只是手法不同。挑孩子更能配合的那个做就行。',
+        src: SRC_DOC
+      },
+      {
+        tab:'主动静力 · 坐位体前屈',
+        pos:'孩子坐在床上，双腿自然伸直，上半身坐直（坐不直时由大人在身后扶住腰背）',
+        steps:[
+          '身体向前倾，双手尽量向脚面伸。',
+          '膝盖保持伸直，两条腿可以稍微分开，但两腿之间的夹角不要超过 45°。',
+          '前倾到极限位置停住，在这个位置上做有弹性、小幅度的牵伸。',
+          '保持 30 秒左右 → 回到起始位置 → 再重复。'
+        ],
+        dose:['保持 30 秒 / 次','视情况重复 3~5 次'],
+        note:'在身后辅助的大人不要猛推，动作切忌又大又快——孩子力量弱，容易受伤。',
+        src: SRC_CHARD
+      }
+    ],
+    tips:[
+      '这个动作躺床上就能做，安排在睡前比较容易坚持。',
+      '两条腿的幅度通常不一样，分别对待，别拿好的那一侧去要求差的那侧。'
+    ]
+  },
+
+  {
+    id:'knee', kind:'zone', no:'3',
+    title:'膝关节伸展（腘窝）',
+    alias:'膝盖后面那一小块地方',
+    badge:'行走晚期 ~ 不能行走早期', hot:true,
+    why:'到了这个阶段，膝盖可能就伸不直了。孩子站着会觉得腿后面绷着，时间一长膝盖就固定在弯的位置，坐下、站起、转移都更困难。',
+    signal:'让孩子躺着或站着时看：膝盖不能完全伸直；膝盖后面的肌腱摸起来绷得很紧、发硬。',
+    angle:'膝关节能完全伸直（0°）',
+    feels:['膝盖后面（腘窝）有明显牵拉感，但能接受','牵完之后腿能更贴床面一点'],
+    bads:['把整个身体重心压在孩子膝盖上','不做保护直接往下压，幅度失控','孩子喊疼之后还继续'],
+    methods:[
+      {
+        tab:'被动牵伸',
+        pos:'孩子仰卧，双腿自然伸直。注意：膝关节挛缩受限时，伸直位髋关节会往外旋，开始之前大人要先帮孩子把膝盖摆正。',
+        steps:[
+          '一只手放在膝盖上，有弹性地小幅向下压。',
+          '另一只手放在膝盖窝（腘窝）下方，防止下压的幅度过大。',
+          '压 5 秒左右 → 松开施力的手 → 等膝盖回到原位 → 再重复。'
+        ],
+        dose:['保持 5 秒 / 次','10~20 次','左右交替'],
+        note:'用力可以持续，但要控制幅度。切忌不管孩子的感受，直接把身体重心整个压到膝盖上。',
+        src: SRC_CHARD
+      },
+      {
+        tab:'主动静力 · 沙袋压膝',
+        pos:'孩子坐位，双腿自然伸直，自己主动把膝盖摆正（不外旋）',
+        steps:[
+          '在膝盖上放适量重物，比如沙袋。',
+          '孩子主动用力伸膝，同时用双手向下压膝盖，做有弹性、小幅度的震动。',
+          '静力动作不需要频繁移动，保持住就行。'
+        ],
+        dose:['单次可维持 20 分钟以上','左右交替'],
+        note:'重物的重量要适中，同时提醒孩子膝盖不要向外侧偏。',
+        src: SRC_CHARD
+      }
+    ],
+    tips:[
+      '这是「晚期才需要」的部位之一。如果孩子还在早期独走阶段，先把跟腱和腘绳肌做扎实。',
+      '膝盖伸不直往往和跟腱紧是连在一起的，两个部位一起管效果更好。'
+    ]
+  },
+
+  {
+    id:'quad', kind:'zone', no:'4',
+    title:'大腿前侧与屈膝',
+    alias:'大腿前面那一大块 + 把脚跟往屁股带的能力',
+    badge:'行走晚期',
+    why:'这个阶段髋关节后伸不够、膝盖也弯不到底，孩子从坐到站、上下台阶会明显变难。把屈膝角度守住，日常转移会轻松很多。',
+    signal:'让孩子趴着试一下：脚跟碰不到屁股；蹲下再站起来越来越费劲，需要扶东西。',
+    angle:'膝关节屈曲 135°（坚持训练后，脚跟应该能碰到屁股）',
+    feels:['大腿根部或膝盖上方肌肉有牵拉感，但能接受','过程中膝盖不觉得硌、不觉得疼'],
+    bads:['一直保持静止不动地压在屈膝位——这样膝关节会很不舒服','一开始幅度和压力就给足','孩子说疼还继续'],
+    methods:[
+      {
+        tab:'被动牵伸 · 俯卧屈膝',
+        pos:'孩子趴着（俯卧），双腿自然伸直',
+        steps:[
+          '一只手按住同侧的髋关节，不让它抬起来或者移动。',
+          '另一只手握住同侧的脚踝，慢慢做屈膝动作，把脚跟往屁股的方向带。',
+          '到极限位置后停住，在这个位置上做小幅度、有弹性的振动，缓慢向臀部靠近。',
+          '持续 30 秒左右 → 回到起始位 → 再重复。'
+        ],
+        dose:['保持 30 秒 / 次','5 次左右','左右交替'],
+        note:'有弹性的手法效果更好。一直静止压在屈膝位不动，会让膝关节不舒服。',
+        src: SRC_CHARD
+      }
+    ],
+    tips:[
+      '这个动作孩子自己不方便独立完成，需要大人帮忙。',
+      '按的时候手要贴在髋部，别让孩子的腰跟着塌下去。'
+    ]
+  },
+
+  {
+    id:'hipflex', kind:'zone', no:'5',
+    title:'髋屈肌群（髂腰肌与髂胫束）',
+    alias:'大腿根前侧、连着腰的那组肌肉',
+    badge:'行走晚期',
+    why:'髋关节前面一紧，孩子就会挺着肚子、翘着屁股，骨盆往前倾。这个姿势一旦固定下来，走路会更费力，腰也容易不舒服。',
+    signal:'站着的时候腰往前塌、屁股往后翘；趴着的时候髋关节放不平，感觉大腿根绷着、垫不起来。',
+    angle:'髋关节后伸 15°（趴着时大腿能抬到略超过对侧膝盖的高度）',
+    feels:['大腿肌肉或大腿根有明显牵拉感，但能接受','牵完趴着的时候腿能放得更平一点'],
+    bads:['一味追大幅度——看起来超过 15° 的多半是骨盆倾斜「作弊」出来的','速度太快，肌肉来不及充分拉长','孩子说疼还继续加力'],
+    methods:[
+      {
+        tab:'被动牵伸 · 托膝后伸',
+        pos:'孩子趴着（俯卧），双腿自然伸直',
+        steps:[
+          '一只手托住同侧的膝盖。',
+          '垂直于床面，向上做髋关节后伸的动作，幅度以略超过对侧膝盖的高度为宜。',
+          '持续 30 秒左右 → 回到起始位 → 再重复。'
+        ],
+        dose:['保持 30 秒 / 次','5 次左右','左右交替'],
+        note:'幅度不要贪大。速度要略慢于平时的动作速度，让肌肉充分被拉长。',
+        src: SRC_CHARD
+      },
+      {
+        tab:'被动牵伸 · 髂胫束',
+        pos:'孩子趴着（俯卧），双腿自然伸直',
+        steps:[
+          '一只手固定住孩子的骨盆，不让它跟着翻动。',
+          '另一只手托住膝盖，先把膝盖向上拉起来。',
+          '在抬起的基础上，再把膝盖拉向另一条腿的方向。'
+        ],
+        dose:['保持 30 秒 / 次','5 次左右','左右交替'],
+        note:'骨盆必须固定住。骨盆跟着转，牵伸的力就卸掉了，等于没做。',
+        src: SRC_DOC
+      },
+      {
+        tab:'主动静力 · 弓步挺髋',
+        pos:'孩子站立位，手扶墙、栏杆或者其他支撑物',
+        steps:[
+          '要牵的那条腿向后伸。',
+          '在这条腿的膝盖前方放一个拦挡物，防止后腿往前滑。',
+          '重心移到前腿上，尽量挺胸、挺髋，把两条腿前后的距离加大。',
+          '保持不动，不需要频繁移动。'
+        ],
+        dose:['单次维持 1 分钟左右','左右交替'],
+        note:'孩子力量弱，移重心的时候要特别注意安全。扶墙或者由大人扶住，别让他自己硬撑。',
+        src: SRC_CHARD
+      }
+    ],
+    tips:[
+      '这个部位是「姿势」的关键。做的时候可以顺便看看孩子趴着时骨盆是不是平的。',
+      '牵完让孩子趴一会儿，比马上坐起来效果好。'
+    ]
+  },
+
+
+
+  {
+    id:'wrist', kind:'zone', no:'6',
+    title:'手腕与手指伸展',
+    alias:'手腕和小臂连带手指的那一串肌腱',
+    badge:'不能行走阶段更要重视',
+    why:'不能行走之后，上肢用得越来越多，手腕和手指的肌腱也会变紧。一紧，孩子抓东西、写字、吃饭、穿衣都会受影响。',
+    signal:'手腕往下垂、手指伸不直；拿东西容易掉；手掌摊平时手指掰不开。',
+    angle:'手腕和前臂能伸展到接近平直（具体角度以康复师评估为准）',
+    feels:['手腕内侧和小臂有拉伸感，但孩子能接受','手指被拉长时不觉得疼'],
+    bads:['用力去掰手指','一边牵一边让孩子使劲对抗','牵的时候耸肩、肘部乱跑'],
+    methods:[
+      {
+        tab:'被动牵伸',
+        pos:'孩子坐位，手臂放松',
+        steps:[
+          '大人双手握住孩子的手掌。',
+          '慢慢把手腕往手背方向伸展。',
+          '一只手同时向手指的方向移动，持续地把手腕和手指一起伸展。'
+        ],
+        dose:['每次保持 5~10 秒','反复若干次，以不痛为准','左右手交替'],
+        note:'动作一定要慢。手腕和手指的肌腱很细，用力掰很容易伤到。',
+        src: SRC_DOC
+      },
+      {
+        tab:'主动牵伸 · 合十下压',
+        pos:'孩子坐位，双手放松',
+        steps:[
+          '双手合十放在脸前。',
+          '慢慢把双手往下放，肘部向外打开。',
+          '放到手腕和前臂内侧有拉伸感就停住，保持住。'
+        ],
+        dose:['保持 20~30 秒','重复 2~3 次'],
+        note:'孩子自己就能做，可以作为每天固定的「热身动作」。',
+        src: SRC_DOC
+      }
+    ],
+    tips:[
+      '这个部位不用每天做很久，但要经常做。孩子写字、玩玩具之前顺手牵一下就行。',
+      '夜里可以按康复师的建议用分指板或手部矫形器，帮着把手指维持在伸展位。'
+    ]
+  },
+
+  {
+    id:'forearm', kind:'zone', no:'7',
+    title:'前臂旋后',
+    alias:'把手心翻向上的那个动作（小臂内侧）',
+    badge:'上肢',
+    why:'前臂旋转受限之后，孩子把手心翻上来（比如接东西、洗手、自己吃饭）会变得吃力。这是上肢最容易先受限的方向之一。',
+    signal:'孩子伸手接东西时手心翻不过来；端碗、拿杯子时胳膊姿势别扭。',
+    angle:'前臂能充分旋后（手心完全翻向上）',
+    feels:['小臂内侧有拉伸感，但能接受','肘部不会觉得被别住'],
+    bads:['让肘部离开身体侧面去代偿','握着靠近肘关节的位置硬掰','幅度过快'],
+    methods:[
+      {
+        tab:'被动牵伸',
+        pos:'孩子仰卧，手臂自然放在身体侧边',
+        steps:[
+          '大人先把孩子的肘部固定在身体侧面，不让它抬起来。',
+          '握住手腕正上方的位置。',
+          '把手臂慢慢转动到掌心向上的姿势，到有拉伸感的位置停住。'
+        ],
+        dose:['每次保持 5~10 秒','反复若干次，以不痛为准','左右手交替'],
+        note:'肘部必须贴住身体侧面。肘部一抬，肩关节就替它转了，牵不到前臂。',
+        src: SRC_DOC
+      }
+    ],
+    tips:[
+      '这个动作常被忽略，但影响孩子自己吃饭、拿东西，值得每天花一分钟。',
+      '可以在孩子洗手、涂护手霜的时候顺手做，不容易被拒绝。'
+    ]
+  }
+];
+
+/* ================= 渲染 ================= */
+const detail = document.getElementById('detail');
+let currentId = 'principles';
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const secHTML = (t, body) => `<div class="sec"><div class="sec-t">${t}</div>${body}</div>`;
+
+function renderZone(d){
+  const methods = d.methods.map((m,i)=>
+    `<button class="m-tab${i===0?' on':''}" data-mi="${i}">${esc(m.tab)}</button>`).join('');
+  const bodies = d.methods.map((m,i)=>`
+    <div class="m-body" data-mi="${i}" style="${i===0?'':'display:none'}">
+      ${videoHTML(d.id, i)}
+      <div class="m-pos"><b>体位</b><span>${esc(m.pos)}</span></div>
+      <ol class="steps">${m.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="m-dose">
+        <span class="lab">做多少</span>
+        ${m.dose.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}
+      </div>
+      <div class="m-note"><b>注意 · </b>${esc(m.note)}</div>
+    </div>`).join('');
+
+  return `
+  <div class="d-head">
+    <div class="badge-row">
+      ${d.badge?`<span class="badge${d.hot?'':' calm'}">${esc(d.badge)}</span>`:''}
+      <span class="badge calm">示意图编号 ${d.no}</span>
+    </div>
+    <h2>${esc(d.title)}</h2>
+    <p class="alias">${esc(d.alias)}</p>
+  </div>
+
+  ${secHTML('为什么重要', `<p class="lead">${esc(d.why)}</p>`)}
+  ${secHTML('怎么发现它紧了', `<p>${esc(d.signal)}</p>`)}
+  ${secHTML('牵伸目标角度', `<div class="angle-box"><span>正常应该达到</span><b>${esc(d.angle)}</b></div>`)}
+  ${secHTML('孩子应该是什么感觉', `
+    <div class="two">
+      <div class="note-card ok-card">
+        <h4>这样做是对的</h4>
+        <ul>${d.feels.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="note-card warn-card">
+        <h4>出现这些说明力度大了</h4>
+        <ul>${d.bads.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+    </div>`)}
+  ${secHTML('具体怎么做', `
+    <div class="methods">
+      <div class="m-tabs">${methods}</div>
+      ${bodies}
+    </div>`)}
+  ${d.note?secHTML('再提醒一句', `<div class="m-note plain">${esc(d.note)}</div>`):''}
+  ${secHTML('记住这几条', `<ul class="tips">${d.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)}
+  <div class="mark">
+    <button class="mark-btn" data-mark="${d.id}">
+      <span class="tick">✓</span><span>今天已经做过这个部位</span>
+    </button>
+    <span>点一下会记住，到第二天自动清空</span>
+  </div>
+  <div class="src">本页为家庭康复训练参考。具体剂量请以康复师给孩子定的方案为准。</div>`;
+}
+
+function renderPrinciple(){
+  const card = (t, body) => `
+    <div class="note-card ok-card" style="margin-bottom:12px;background:var(--card-soft);color:var(--ink)">
+      <h4 style="color:var(--brand)">${t}</h4>
+      <p style="font-size:14px">${body}</p>
+    </div>`;
+  return `
+  <div class="d-head">
+    <div class="badge-row"><span class="badge calm">先看这个</span></div>
+    <h2>开始之前：四条原则和一张时间表</h2>
+    <p class="alias">先把这段看完，比记住某个具体动作更重要</p>
+  </div>
+
+  ${secHTML('牵伸是为了什么', `
+    <p class="lead">DMD 孩子做牵伸，目标不是「练柔韧」，而是<strong>预防和延缓关节挛缩</strong>。</p>
+    <p>孩子的肌力会慢慢下降、活动减少，关节就容易变僵、肌腱变短。规律牵伸是目前维持关节活动度、预防肌腱挛缩最有效的手段。</p>`)}
+
+  ${secHTML('什么时候开始', `
+    <p>确诊之后就应该对<strong>踝关节、膝关节、髋关节</strong>开始规律牵伸，把它当成日常生活的一部分。</p>
+    <p>越早开始越容易建立耐受——孩子还在早期的时候做起来最轻松，也最不抗拒。</p>`)}
+
+  ${secHTML('四条安全原则', `
+    ${card('1. 缓慢、轻柔','DMD 孩子的肌肉和肌腱比较脆弱。牵伸必须慢，确保对线正确，不要图快、图幅度。')}
+    ${card('2. 无痛原则','牵伸不应该引起疼痛。达到<strong>轻微的牵拉感</strong>就够了；一旦出现疼痛，立即停止。')}
+    ${card('3. 不做弹振式牵伸','<strong>绝对禁止</strong>快速、弹振式的牵伸动作，就是那种一压一松、像弹簧一样的动作。')}
+    ${card('4. 避免疲劳、个体化','小量多次，避免集中训练导致疲劳。每个孩子差异很大，要在康复师指导下调整。')}`)}
+
+  ${secHTML('一张时间表', `
+    <div class="angle-box" style="display:grid;grid-template-columns:auto 1fr;gap:9px 18px;align-items:center">
+      <b style="font-size:15px">每周频率</b><span style="font-size:14px">至少 4~6 次，<strong>最好每天都做</strong></span>
+      <b style="font-size:15px">每天总时长</b><span style="font-size:14px">小于 30 分钟，分散开做</span>
+      <b style="font-size:15px">每次时长</b><span style="font-size:14px">10~20 分钟</span>
+    </div>
+    <p style="margin-top:12px">每日牵伸是 DMD 管理的金标准。少量、规律，比一次做很久有用得多。</p>`)}
+
+  ${secHTML('出现这些情况，停下来找医生', `
+    <div class="note-card warn-card">
+      <h4>要警觉的信号</h4>
+      <ul>
+        <li>牵伸时孩子明显疼痛，停下来也不缓解</li>
+        <li>牵完之后肌肉持续酸痛、肿胀，活动比之前更差</li>
+        <li>尿色变成茶色或者酱油色——可能是肌肉损伤，要立即就医</li>
+        <li>孩子正在生病、发热、很疲劳的时候，当天可以不牵，不要硬做</li>
+      </ul>
+    </div>
+    <div class="m-note plain" style="margin-top:12px"><b>最重要的一条 · </b>每个孩子情况差别很大。这份材料是家庭训练参考，不能替代康复师的现场评估和指导，开始前请先和孩子的康复师确认方案。</div>`)}
+
+  <div class="src">本页为家庭康复训练参考。安全原则参照 DMD 家庭康复的通用做法。</div>`;
+}
+
+function renderStage(){
+  const stage = (name, yr, rows) => `
+    <div class="stage">
+      <div class="stage-h"><h4>${name}</h4>${yr?`<span class="yr">${yr}</span>`:''}</div>
+      <dl class="kv">
+        ${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}
+      </dl>
+    </div>`;
+  return `
+  <div class="d-head">
+    <div class="badge-row"><span class="badge calm">分阶段</span></div>
+    <h2>按病程阶段调整牵伸重点</h2>
+    <p class="alias">孩子处在哪个阶段，重点就不一样</p>
+  </div>
+
+  ${stage('症状前期 / 早期独走阶段','0~7 岁',[
+    ['重点','预防性牵伸，重点避免早期跟腱挛缩'],
+    ['方法','以被动牵伸为主，配合主动的踝背伸训练'],
+    ['频率','每天进行，动作轻柔'],
+    ['优先做','跟腱与小腿三头肌、腘绳肌']
+  ])}
+
+  ${stage('晚期独走阶段','8~10 岁',[
+    ['重点','保持每天的站立时间，防止足踝关节退化'],
+    ['方法','主动训练 + 被动训练结合，配合夜间踝足矫形器（AFO）'],
+    ['站立架','推荐使用站立架维持站姿，对维持骨密度和关节活动度都有帮助'],
+    ['夜间支具','踝关节夜间支具每晚佩戴 6~8 小时，每周 6~7 晚'],
+    ['优先做','跟腱、膝关节伸展、髋屈肌群、大腿前侧']
+  ])}
+
+  ${stage('不能行走阶段','',[
+    ['重点','维持现有的关节活动度，预防进一步挛缩'],
+    ['方法','全部采用被动牵伸，同时加强上肢牵伸'],
+    ['姿势管理','用靠垫、体位垫维持良好对线'],
+    ['评估','每 4~6 个月做一次专业康复评估'],
+    ['优先做','上肢（手腕与手指、前臂旋后）+ 下肢全部部位']
+  ])}
+
+  ${secHTML('还有两件事', `
+    <ul class="tips">
+      <li>孩子处在哪个阶段，最终要由康复师评估确定。年龄段只是参考，个体差异很大。</li>
+      <li>阶段之间不是突然切换的。发现某个部位的活动度开始变小，就提前把它加进每日清单。</li>
+    </ul>`)}
+
+  <div class="src">本页为家庭康复训练参考。分期按 DMD 常见临床分期整理。</div>`;
+}
+
+function render(id){
+  const d = DATA.find(x=>x.id===id);
+  if(!d) return;
+  currentId = id;
+  let html = '';
+  if(d.kind==='principle') html = renderPrinciple();
+  else if(d.kind==='stage') html = renderStage();
+  else html = renderZone(d);
+  detail.innerHTML = html;
+  bindDetail();
+  syncActive(id);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function bindDetail(){
+  detail.querySelectorAll('.m-tab').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const i = btn.dataset.mi;
+      detail.querySelectorAll('.m-tab').forEach(b=>b.classList.toggle('on', b===btn));
+      detail.querySelectorAll('.m-body').forEach(b=>{
+        b.style.display = (b.dataset.mi===i) ? '' : 'none';
+      });
+    });
+  });
+  const mb = detail.querySelector('[data-mark]');
+  if(mb) mb.addEventListener('click', ()=>{
+    const id = mb.dataset.mark;
+    const s = todaySet();
+    if(s.has(id)) s.delete(id); else s.add(id);
+    saveToday(s);
+    syncMark();
+    updateProgress();
+  });
+}
+
+/* ===== 今日完成记录 ===== */
+const KEY = () => 'dmd_stretch_' + new Date().toLocaleDateString('sv');
+function todaySet(){
+  try{ return new Set(JSON.parse(localStorage.getItem(KEY())||'[]')); }catch(e){ return new Set(); }
+}
+function saveToday(s){
+  try{ localStorage.setItem(KEY(), JSON.stringify([...s])); }catch(e){}
+}
+function updateProgress(){
+  const total = DATA.filter(d=>d.kind==='zone').length;
+  const done = [...todaySet()].filter(id=>DATA.some(d=>d.id===id&&d.kind==='zone')).length;
+  document.getElementById('progText').textContent = done + ' / ' + total;
+  document.getElementById('progBar').style.width = (total ? done/total*100 : 0) + '%';
+}
+function syncMark(){
+  const btn = detail.querySelector('[data-mark]');
+  if(!btn) return;
+  btn.classList.toggle('done', todaySet().has(btn.dataset.mark));
+}
+
+/* ===== 高亮联动 ===== */
+function syncActive(id){
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.id===id));
+  document.querySelectorAll('.zone').forEach(z=>z.classList.toggle('active', z.dataset.id===id));
+  document.querySelectorAll('.znum').forEach(z=>z.classList.toggle('on', z.dataset.for===id));
+}
+
+document.querySelectorAll('.nav-item').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const id = b.dataset.id;
+    render(id);
+    if(BACK_IDS.includes(id)) switchView('back');
+    else if(zoneInfo[id]) switchView('front');
+  });
+});
+
+/* ===== 正/背面切换 ===== */
+const zoneInfo = {};
+DATA.forEach(d=>{ if(d.kind==='zone') zoneInfo[d.id] = d; });
+const BACK_IDS = ['hamstring','knee','achilles'];
+
+function switchView(v){
+  document.querySelectorAll('.map-tabs button').forEach(x=>x.classList.toggle('on', x.dataset.view===v));
+  const front = (v==='front');
+  document.getElementById('imgFront').style.display = front ? '' : 'none';
+  document.getElementById('imgBack').style.display  = front ? 'none' : '';
+  document.getElementById('gFront').style.display   = front ? '' : 'none';
+  document.getElementById('gBack').style.display    = front ? 'none' : '';
+}
+document.querySelectorAll('.map-tabs button').forEach(b=>{
+  b.addEventListener('click', ()=>switchView(b.dataset.view));
+});
+
+/* ===== 人体图交互 ===== */
+const tip = document.getElementById('tip');
+document.querySelectorAll('.zone').forEach(z=>{
+  z.addEventListener('mouseenter', ()=>{
+    const d = zoneInfo[z.dataset.id];
+    if(!d) return;
+    tip.textContent = d.title + (d.badge ? ' · ' + d.badge : '');
+    tip.classList.add('show');
+  });
+  z.addEventListener('mousemove', e=>{
+    const stage = z.closest('.map-stage').getBoundingClientRect();
+    tip.style.left = (e.clientX - stage.left + 14) + 'px';
+    tip.style.top  = (e.clientY - stage.top) + 'px';
+  });
+  z.addEventListener('mouseleave', ()=>tip.classList.remove('show'));
+  z.addEventListener('click', ()=>{
+    const id = z.dataset.id;
+    render(id);
+    switchView(BACK_IDS.includes(id) ? 'back' : 'front');
+  });
+});
+
+/* ===== 夜间模式 ===== */
+document.getElementById('btnNight').addEventListener('click', function(){
+  document.body.classList.toggle('night');
+  const on = document.body.classList.contains('night');
+  this.classList.toggle('on', on);
+  this.textContent = on ? '日间模式' : '夜间模式';
+  try{ localStorage.setItem('dmd_night', on ? '1' : '0'); }catch(e){}
+});
+
+/* ===== 打印 ===== */
+document.getElementById('btnPrint').addEventListener('click', ()=>window.print());
+
+/* ===== 计时器 ===== */
+let tSec = 5, tLeft = 5, tId = null;
+const face = document.getElementById('timerFace');
+const goBtn = document.getElementById('timerGo');
+
+function paintTimer(){
+  face.textContent = tLeft;
+  face.classList.toggle('run', tId !== null);
+}
+function stopTimer(){
+  if(tId){ clearInterval(tId); tId = null; }
+  goBtn.textContent = '开始';
+  paintTimer();
+}
+function resetTimer(){
+  stopTimer();
+  face.classList.remove('hit');
+  tLeft = tSec;
+  paintTimer();
+}
+goBtn.addEventListener('click', ()=>{
+  if(tId){ stopTimer(); return; }
+  face.classList.remove('hit');
+  if(tLeft <= 0) tLeft = tSec;
+  goBtn.textContent = '暂停';
+  tId = setInterval(()=>{
+    tLeft--;
+    if(tLeft <= 0){
+      tLeft = 0;
+      paintTimer();
+      clearInterval(tId); tId = null;
+      goBtn.textContent = '再来一次';
+      face.classList.add('hit');
+      return;
+    }
+    paintTimer();
+  }, 1000);
+  paintTimer();
+});
+document.getElementById('timerRst').addEventListener('click', resetTimer);
+document.querySelectorAll('#timerPresets button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#timerPresets button').forEach(x=>x.classList.toggle('on', x===b));
+    tSec = Number(b.dataset.sec);
+    resetTimer();
+  });
+});
+document.getElementById('timerBtn').addEventListener('click', ()=>{
+  document.getElementById('timerPanel').classList.toggle('open');
+});
+
+/* ===== 初始化 ===== */
+(function init(){
+  try{ if(localStorage.getItem('dmd_night')==='1') document.getElementById('btnNight').click(); }catch(e){}
+  render('principles');
+  updateProgress();
+})();
+</script>
+</body>
+</html>

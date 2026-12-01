@@ -1,0 +1,8 @@
+# 构建产物（用 tools/ 下脚本重新生成）
+dist/
+*.zip
+DMD家庭牵伸-单文件版.html
+# 本地开发记录与配置
+codex_log_*.txt
+codex_report_*.md
+.claude/
