@@ -14,7 +14,7 @@ const base64 = (key,ext) => fs.readFileSync(path.join(app,'media',key+'.'+ext)).
 const posters = keys.map(key => '<meta name="dmd-poster" id="poster-'+key+'" content="data:image/webp;base64,'+base64(key,'webp')+'">');
 const videos = keys.map(key => '<script type="application/octet-stream" id="vid-'+key+'">'+base64(key,'mp4')+'</script>');
 const inlineScript = code => '<script>\n'+code.replace(/<\/script(?=[\s/>])/gi,match => '<\\/'+match.slice(2))+'\n</script>';
-const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; base-uri 'none'; form-action 'none'";
+const policy = "default-src 'none'; script-src 'unsafe-inline' https://hm.baidu.com; style-src 'unsafe-inline'; img-src data: https://hm.baidu.com; media-src blob:; connect-src https://hm.baidu.com; base-uri 'none'; form-action 'none'";
 
 let page = read('index.html');
 function replaceOne(pattern,value) {
@@ -24,9 +24,12 @@ function replaceOne(pattern,value) {
 }
 replaceOne(/<meta\b[^>]*http-equiv="Content-Security-Policy"[^>]*>/gi,'<meta http-equiv="Content-Security-Policy" content="'+policy+'">');
 replaceOne(/<link rel="stylesheet" href="style\.css">/g,'<style>\n'+read('style.css').replace(/<\/style(?=[\s/>])/gi,match => '<\\/'+match.slice(2))+'\n</style>');
-replaceOne(/<script defer src="data\.js"><\/script>/g,posters.join('\n  '));
-replaceOne(/\s*<script defer src="app\.js"><\/script>/g,'');
-replaceOne(/<\/body>/gi,[inlineScript(data),inlineScript(read('app.js'))].concat(videos,'</body>').join('\n'));
+const scripts = [];
+page = page.replace(/<script defer src="([\w-]+\.js)"><\/script>/g,(tag,name) => {
+  scripts.push(inlineScript(name === 'data.js' ? data : read(name)));
+  return name === 'data.js' ? posters.join('\n  ') : '';
+});
+replaceOne(/<\/body>/gi,scripts.concat(videos,'</body>').join('\n'));
 
 const target = path.join(root,'dist','DMD家庭牵伸-单文件版.html');
 fs.mkdirSync(path.dirname(target),{recursive:true});

@@ -12,7 +12,8 @@ function inlineScript(name) {
   return '<script>\n'+code+'\n</script>';
 }
 const parts = [title[0],'<meta name="claude:viewport-fit-sides" content="cover">',
-  '<style>\n'+read('style.css')+'\n</style>',body[1].trim(),inlineScript('data.js'),inlineScript('app.js')];
+  '<style>\n'+read('style.css')+'\n</style>',body[1].trim()];
+for (const tag of page.matchAll(/<script defer src="([\w-]+\.js)"><\/script>/g)) parts.push(inlineScript(tag[1]));
 const target = path.join(root,'dist','artifact.html');
 fs.mkdirSync(path.dirname(target),{recursive:true});
 fs.writeFileSync(target,parts.join('\n')+'\n','utf8');

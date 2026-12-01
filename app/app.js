@@ -13,6 +13,7 @@
   ];
   const labels = {ok:'很轻松 / 有牵拉感，能接受', mild:'有点酸，休息后好了', pain:'疼，停下来了'};
   const doc = document;
+  const stats = window.DMDStats || {available:false, page() {}, event() {}};
   const main = doc.getElementById('main');
   const top = doc.getElementById('top');
   const dock = doc.getElementById('dock');
@@ -165,7 +166,7 @@
     if (!key) return '<p class="no-video">'+icon('film')+esc(emptyVideo)+'</p>';
     const poster = mediaPoster(key);
     const source = poster.indexOf('data:') === 0 ? ' data-media-key="'+esc(key)+'"' : ' controls src="'+esc(mediaVideo(key))+'"';
-    return '<div class="video-frame"><video preload="none" playsinline webkit-playsinline poster="'+esc(poster)+'"'+source+' aria-label="'+esc(zoneById[id].methods[index].tab)+'示范视频"></video>'+btn('play-video',icon('play')+'播放示范','poster-play','aria-label="播放'+esc(zoneById[id].methods[index].tab)+'示范视频"')+'</div>'+
+    return '<div class="video-frame"><video preload="none" playsinline webkit-playsinline data-video-key="'+esc(key)+'" poster="'+esc(poster)+'"'+source+' aria-label="'+esc(zoneById[id].methods[index].tab)+'示范视频"></video>'+btn('play-video',icon('play')+'播放示范','poster-play','aria-label="播放'+esc(zoneById[id].methods[index].tab)+'示范视频"')+'</div>'+
       (tools ? '<div class="video-tools">'+btn('slow','0.5× 慢放','chip','aria-pressed="false"')+btn('loop','循环','chip','aria-pressed="false"')+'</div>' : '');
   }
 
@@ -193,7 +194,7 @@
       '<div class="stage-options">'+stageOptions.map((stage,index) => {
         const desc = index < 3 ? STAGES.cards[index].rows[STAGES.cards[index].rows.length-1][1] : '按编号查看全部 7 个部位';
         return btn('choose-stage','<span class="stage-index">'+(index < 3 ? '0'+(index+1) : '？')+'</span><span class="pick-copy"><strong>'+esc(stage.title)+'</strong>'+(stage.age ? '<span class="pick-age">（'+stage.age+'）</span>' : '')+'<span class="pick-hint">'+esc(desc)+'</span></span>'+icon(prefs.stage === stage.id ? 'check' : 'forward'),'pick'+(stage.id === prefs.stage ? ' chosen' : ''),'data-id="'+stage.id+'"');
-      }).join('')+'</div><p class="source-note">'+icon('guide')+esc(STAGES.extras[0])+'</p></div>';
+      }).join('')+'</div><p class="source-note">'+icon('guide')+esc(STAGES.extras[0])+'</p>'+statsNotice(true)+'</div>';
   }
   function ring(fraction, name) {
     return '<svg class="'+name+'" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="53"/><circle class="ring-fill" cx="60" cy="60" r="53" stroke-dasharray="333.01 333.01" stroke-dashoffset="'+(333.01*(1-Math.max(0,Math.min(1,fraction)))).toFixed(2)+'" transform="rotate(-90 60 60)"/></svg>';
@@ -278,11 +279,31 @@
       '<h3>深色模式</h3>'+choices('theme',[['auto','跟随系统'],['light','浅色'],['dark','深色']],prefs.theme,'aria-label="深色模式"')+
       preferenceSwitch('voice','语音提示')+preferenceSwitch('sound','提示音')+preferenceSwitch('vibrate','震动')+'<p class="micro">语音仅使用设备上的中文声音；不支持时以屏幕提示为准。</p>'+
       '<h3>左右交替方式</h3>'+choices('order',[['alternate','每次换边'],['block','一侧做完再换']],prefs.order,'aria-label="左右交替方式"')+
-      '<div class="reset-row"><p class="micro">记录仅保存在当前设备和浏览器，不会上传。</p>'+btn('clear','清空记录','danger-outline')+'</div></section>';
+      '<div class="reset-row"><p class="micro">逐日牵伸记录仅保存在当前设备和浏览器。</p>'+btn('clear','清空记录','danger-outline')+'</div></section>';
   }
+  function statsNotice(compact) {
+    if (!stats.available) return '';
+    if (compact) return '<p class="source-note">'+link('#guide-stats','本站使用百度统计记录访问次数、地区、设备和 IP 地址，用于了解使用情况；孩子的打卡和感受记录只保存在本机。<u>可在「须知」里关闭。</u>')+'</p>';
+    const on = stats.allowed();
+    const toggle = btn('stats-toggle','<strong>访问统计：'+(on ? '开' : '关')+'</strong><span class="switch-knob" aria-hidden="true"></span>','switch-line','role="switch" aria-label="访问统计" aria-checked="'+on+'"');
+    return '<section id="stats" class="panel"><h2>关于访问统计</h2><p>本站使用百度统计记录访问次数、访问时间、所在地区、设备类型和访问 IP 地址，用于了解本指导的使用情况。</p>'+
+      '<p>功能使用次数按不含姓名的固定类别统计，包括开始或完成跟着做（部位和方法）、播放视频、选择的阶段与感受类别（如疼痛）、开始今日计划、勾选部位和点击复制。</p>'+
+      '<p>孩子的逐日打卡和感受记录、复制给康复师的文字只保存在本机，不上传给百度。</p>'+
+      '<p class="micro">访问统计默认开启，可随时关闭。关闭不影响牵伸和打卡；重新开启只补记当前页面。</p>'+toggle+'</section>';
+  }
+  function syncStatsToggle() {
+    const button = main.querySelector('[data-action="stats-toggle"]');
+    if (button && button.getAttribute('aria-checked') !== String(stats.allowed())) refresh(showGuide);
+  }
+  function isStatsGuide(target) { return stats.available && target.page === 'guide' && target.anchor === 'stats'; }
   function showGuide() {
+    if (!prefs.stage) {
+      topbar('须知',{back:true}); dock.hidden = true;
+      main.innerHTML = '<h1>须知</h1>'+statsNotice(false);
+      return;
+    }
     topbar('须知'); navbar('guide');
-    main.innerHTML = '<div class="section-cap guide-nav"><h1>须知</h1>'+link('#guide-prefs',icon('adjust')+'设置','bar-link')+'</div><nav class="guide-jumps" aria-label="须知目录">'+link('#guide-principles','安全原则','chip')+link('#guide-signals','要警觉的信号','chip')+link('#guide-stages','分阶段','chip')+'</nav>'+guideCopy()+settingsBox();
+    main.innerHTML = '<div class="section-cap guide-nav"><h1>须知</h1>'+link('#guide-prefs',icon('adjust')+'设置','bar-link')+'</div><nav class="guide-jumps" aria-label="须知目录">'+link('#guide-principles','安全原则','chip')+link('#guide-signals','要警觉的信号','chip')+link('#guide-stages','分阶段','chip')+'</nav>'+guideCopy()+settingsBox()+statsNotice(false);
   }
   const entryTitle = entry => entry.id === 'timer' ? '独立计时' : zoneById[entry.id].title+'（'+zoneById[entry.id].methods[entry.method].tab+'）';
   function historyRows() {
@@ -435,6 +456,7 @@
   function begin() {
     if (!run || run.screen !== 'prepare') return;
     stopVideo(); unlockCues(); run.screen = 'active'; initPhase('hold',Date.now());
+    if (run.id !== 'timer') stats.event('follow','start',run.id+'-'+run.method);
     const side = orderInfo(run).side; say(side ? side+'，开始保持' : '开始保持'); requestLock(); saveRun();
     activeScreen(); stopTicks(); tickId = setInterval(tick,160); tick(); main.scrollTop = 0;
   }
@@ -469,7 +491,10 @@
   }
   function advancePhase(at, audible) {
     if (run.phase === 'hold') { if (audible) endCue(); initPhase('rest',at); return; }
-    if (run.index+1 >= run.dose.sides*run.dose.reps) { askFeeling(); return; }
+    if (run.index+1 >= run.dose.sides*run.dose.reps) {
+      if (run.id !== 'timer') stats.event('follow','finish',run.id+'-'+run.method);
+      askFeeling(); return;
+    }
     run.index++; initPhase('hold',at);
     if (audible) { const side = orderInfo(run).side; say('下一次'+(side ? '，'+side : '，开始保持')); }
   }
@@ -532,6 +557,7 @@
       if (run.id !== 'timer' && value !== 'pain' && record.done.indexOf(run.id)<0) record.done.push(run.id);
     });
     run.feel = value; saveRun(); feedbackScreen(); main.scrollTop = 0;
+    if (run.id !== 'timer') stats.event('feel',value,run.id);
   }
   let current = null;
   let route = null;
@@ -565,7 +591,7 @@
       return {page:page,id:id,method:index,hash:(page === 'zone' ? zoneHash : followHash)(id,index)};
     }
     if (hash === '#follow-timer') return {page:'follow',id:'timer',method:0,hash:hash};
-    const guide = /^#guide-(principles|signals|stages|prefs)$/.exec(hash);
+    const guide = /^#guide-(principles|signals|stages|prefs|stats)$/.exec(hash);
     if (guide) return {page:'guide',anchor:guide[1],hash:hash};
     const page = /^#(today|zones|timer|guide|stage|history)$/.exec(hash);
     return page ? {page:page[1],hash:hash} : {page:'today',hash:todayHash};
@@ -607,7 +633,7 @@
     putPosition(pos);
   }
   function drawPage() {
-    const page = !prefs.stage ? 'stage' : route.page;
+    const page = !prefs.stage && !isStatsGuide(route) ? 'stage' : route.page;
     const full = page === 'stage' || page === 'follow'; shell.classList.toggle('full',full); shell.dataset.page = page;
     main.classList.remove('paused','resting'); paintedDay = today();
     if (page === 'stage') showStage();
@@ -618,6 +644,7 @@
     if (page === 'guide') showGuide();
     if (page === 'history') showHistory();
     if (page === 'follow') { if (run.screen === 'prepare') prepareScreen(); else if (run.screen === 'active') activeScreen(); else feedbackScreen(); }
+    stats.page(page,route.id);
     if (storageProblem) main.insertAdjacentHTML('afterbegin','<p class="storage-warning">本机存储不可用，请勿依赖此页长期保存记录。</p>');
   }
   function arrive(entry,queue,restorePosition) {
@@ -686,17 +713,28 @@
     const action = button.dataset.action; const id = button.dataset.id; const value = button.dataset.value;
     const delta = Number(button.dataset.delta); const index = Number(button.dataset.index);
     if (action === 'back' || action === 'finish') { back(); return; }
+    if (action === 'stats-toggle' && stats.available) {
+      const on = button.getAttribute('aria-checked') === 'false';
+      const saved = stats.setEnabled(on);
+      syncStatsToggle();
+      if (!saved) message(on ? '浏览器无法读取或保存设置，访问统计仍为关。' : '此页已关闭统计；浏览器未能保存设置，下次打开请再次确认。');
+      return;
+    }
     if (action === 'choose-stage') {
       if (!stageOptions.some(stage => stage.id === id)) return;
+      stats.event('stage','select',id === 'seated' ? 'nonamb' : id);
       prefs.stage = id; savePrefs(); if (route.page === 'stage') back(); else arrive(current,null,false); return;
     }
     if (action === 'mark' && zoneById[id]) {
       toggleDone(id);
+      if (doneToday(id)) stats.event('mark','done',id);
       if (route.page === 'zone') { const checked = doneToday(id); button.classList.toggle('on',checked); button.setAttribute('aria-pressed',String(checked)); button.querySelector('.check-box').innerHTML = checked ? icon('check') : ''; }
       else refresh(); return;
     }
     if (action === 'daily') {
-      const queue = selectedStage().focus.filter(key => !doneToday(key)); if (queue.length) go(followHash(queue[0],selectedMethod(queue[0])),false,queue); return;
+      const queue = selectedStage().focus.filter(key => !doneToday(key));
+      if (queue.length) { stats.event('session','start',String(queue.length)); go(followHash(queue[0],selectedMethod(queue[0])),false,queue); }
+      return;
     }
     if (action === 'method' && validMethod(route.id,index)) {
       prefs.methods[route.id] = index; savePrefs(); go(zoneHash(route.id,index),true,null,true); return;
@@ -722,7 +760,7 @@
       try { if (action === 'slow') { video.defaultPlaybackRate = on ? 0.5 : 1; video.playbackRate = on ? 0.5 : 1; } else video.loop = on; button.setAttribute('aria-pressed',String(on)); }
       catch (error) { message('当前播放器不支持这个功能。'); } return;
     }
-    if (action === 'copy') { copyHistory(); return; }
+    if (action === 'copy') { stats.event('history','copy',''); copyHistory(); return; }
     if (action === 'clear') {
       openSheet('确定清空全部牵伸记录？','此操作无法撤销。孩子的阶段和设置会保留。','确定清空','保留记录',() => {
         days = {}; writeLocal(storageKeys.records,days); refresh(); if (!storageProblem) message('本机牵伸记录已清空。');
@@ -774,8 +812,9 @@
     const mediaQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
     if (mediaQuery && mediaQuery.addListener) mediaQuery.addListener(applyTheme);
     const target = parseHash(location.hash); seed(target);
-    if (!prefs.stage && target.page !== 'stage') { const stageEntry = newEntry('#stage',history.state.depth+1); writeEntry(stageEntry,false); }
+    if (!prefs.stage && target.page !== 'stage' && !isStatsGuide(target)) { const stageEntry = newEntry('#stage',history.state.depth+1); writeEntry(stageEntry,false); }
     arrive(history.state,null,false); refreshDate(); localZh();
+    if (stats.available) window.addEventListener('storage',syncStatsToggle);
     window.addEventListener('popstate',browserNav); window.addEventListener('hashchange',browserNav);
     sheet.addEventListener('click',event => {
       event.stopPropagation();
@@ -794,6 +833,7 @@
     });
     main.addEventListener('play', event => {
       if (event.target.tagName !== 'VIDEO') return;
+      stats.event('video','play',event.target.dataset.videoKey);
       const cover = event.target.parentNode.querySelector('.poster-play'); if (cover) cover.hidden = true;
     },true);
     doc.addEventListener('change', event => {
