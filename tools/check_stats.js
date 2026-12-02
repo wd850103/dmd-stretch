@@ -59,7 +59,7 @@ assert.equal(stats.available,true); assert.equal(stats.allowed(),true); assert.e
 assert.deepEqual(online.scripts[0].queuedAtInsertion,bootstrap); assert.deepEqual(online.commands(),bootstrap);
 stats.page('stage'); stats.page('stage'); stats.page('today');
 assert.equal(online.scripts.length,1); assert.equal(online.scripts[0].async,true);
-assert.equal(online.scripts[0].src,'https://hm.baidu.com/hm.js?'+testId); assert.equal(online.scripts[0].referrerPolicy,'no-referrer');
+assert.equal(online.scripts[0].src,'https://hm.baidu.com/hm.js?'+testId); assert.equal(online.scripts[0].referrerPolicy,'strict-origin-when-cross-origin');
 online.scripts[0].onload();
 const sequence = [['zones'],['zone','knee'],['zone','knee'],['follow','knee'],['timer'],['follow','timer'],['guide'],['guide'],['history'],['zone','knee']];
 sequence.forEach(args => stats.page(...args));

@@ -45,7 +45,7 @@
       if (status === 'failed') return;
       const script = doc.createElement('script');
       script.async = true;
-      script.referrerPolicy = 'no-referrer';
+      script.referrerPolicy = 'strict-origin-when-cross-origin'; // 百度统计需要来源域名，否则返回空脚本
       script.src = 'https://hm.baidu.com/hm.js?'+siteId;
       script.onerror = fail;
       script.onload = function () {
