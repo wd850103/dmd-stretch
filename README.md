@@ -16,9 +16,10 @@
 ## 目录
 | 路径 | 说明 |
 |---|---|
-| `app/` | 网站本体（静态文件，无需构建）：`index.html`、`style.css`、`config.js`、`data.js`、`stats.js`、`app.js`、`media/` |
+| `app/` | 网站本体（静态文件，无需构建）：`index.html`、`style.css`、`config.js`、`data.js`、`faq.js`、`stats.js`、`app.js`、`media/` |
 | `index.html` | 仓库根目录跳转到 `app/` |
 | `tools/check_data.js` | 逐字核对 `app/data.js` 与原版文字、视频对应关系 |
+| `tools/check_faq.js` | 核对问答字段、摘录原文和疑似个人信息 |
 | `tools/check_stats.js` | 离线验证默认开启、退出与恢复、路由去重、事件白名单及脚本拦截 |
 | `tools/build_single.js` | 生成单文件版 `dist/DMD家庭牵伸-单文件版.html`（视频内嵌，可上传到只接受单个 HTML 的平台） |
 | `tools/build_artifact.js` | 生成 Claude Artifact 版 |
@@ -30,6 +31,11 @@
 python -m http.server 8000 --directory app
 ```
 然后打开 http://localhost:8000 。修改 `app/data.js` 后请运行 `node tools/check_data.js`。
+
+## 问答
+1. **开放提问入口**：在 `app/config.js` 的 `askUrl` 填入已发布的腾讯问卷 HTTPS 链接。留空或链接无效时，按钮显示「提问入口即将开放」，精选问答仍可使用。按钮只打开原链接，不附加孩子的记录或搜索词；本站不接收表单内容，不提供实时回复。
+2. **收录康复师回复**：先脱敏、经康复师确认，再在 `app/faq.js` 的 `window.DMD_FAQ` 数组加入一条。填写唯一、长期不变的英文 `id`、规定分类 `cat`、问题 `q` 和回答段落数组 `a`（每段用字符串或 `{label, text}`）；设置 `source: 'therapist'`、署名 `by` 和实际收录日期 `date`（YYYY-MM-DD）。指导摘录则用 `source: 'guide'` 和 `from`，小标题与正文须能在指导原文中逐字找到。页面先排康复师回复，再排摘录；各组内按日期从新到旧排列。
+3. **留痕与发布**：每次增改在 `notes/反馈与修改记录.md` 登记日期、条目和来源，不记录家长身份。运行 `node tools/check_faq.js`，确认无误后发布 `app/`；若分发单文件或 Artifact，还需重新构建相应版本。分享具体问题时，展开卡片后复制带 `#qa-<id>` 的页面地址，如 `#qa-how-often`；`#qa` 打开列表。
 
 ## 访问统计
 1. 在 `tongji.baidu.com` 为网站添加站点，把安装代码中 `hm.js?` 后的 32 位十六进制 ID 填入 `app/config.js` 的 `baiduTongjiId`。留空即关闭，不加载百度脚本，也不显示统计选项。不要在后台开启自动单页统计、点击热力图或可视化事件采集；页面已手动记录浏览与指定操作。
@@ -47,5 +53,6 @@ python -m http.server 8000 --directory app
 | 开始今日计划 | `session/start`：标签为本次队列中尚未完成的部位数。 |
 | 历史复制 | `history/copy`：统计点击复制，不含文字，也不代表已经发给康复师。 |
 | 手动打卡 | `mark/done`：只记从未勾选变为已勾选的部位；取消勾选及跟练自动打卡不计。 |
+| 问答 | 浏览列表或条目均记为 `qa`，同页展开不增加浏览量。`qa/ask` 仅记有效入口点击（标签 `qa-page`），不代表已提交；`qa/expand` 仅记公开条目 id；`qa/search` 从空变为非空时记一次，标签为空，不上传关键词。 |
 
 页面浏览只记实际显示的路由和公开页面目录。同一部位切换方法、同一须知页跳转到小节或重复绘制，不重复计数；离开再返回另计一次。发布目录名不要使用姓名、病历号等个人信息。

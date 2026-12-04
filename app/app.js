@@ -111,6 +111,7 @@
     today:'<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7 3v4m10-4v4M4 10h16m-12 5 2.5 2.5L16 13"/>',
     zones:'<path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>',
     timer:'<circle cx="12" cy="14" r="7.8"/><path d="M9 2h6m-3 0v4m6.8 2.2 1.5-1.6M12 10v4l2.4 1.5"/>',
+    qa:'<path d="M5.5 4.5h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-8L5 21v-3.5A2.5 2.5 0 0 1 3 15V7a2.5 2.5 0 0 1 2.5-2.5Z"/><path d="M7 9h10m-10 4h6"/>',
     guide:'<path d="M3 4.6c3.4-.8 6.3-.1 9 2.1 2.7-2.2 5.6-2.9 9-2.1v14.8c-3.4-.8-6.3-.1-9 2-2.7-2.1-5.6-2.8-9-2V4.6Zm9 2.1v14.7"/>',
     history:'<path d="M4 10a8.3 8.3 0 1 1 .8 7M4 5v5h5m3-2v5l3 2"/>',
     back:'<path d="m14.8 5-7 7 7 7"/>', forward:'<path d="m9 6 6 6-6 6"/>', down:'<path d="m6 9 6 6 6-6"/>',
@@ -178,7 +179,7 @@
     doc.title = (title ? title+' · ' : '')+'DMD 家庭牵伸';
   }
   function navbar(active) {
-    const items = [['today','今天'],['zones','动作'],['timer','计时'],['guide','须知']];
+    const items = [['today','今天'],['zones','动作'],['timer','计时'],['qa','问答'],['guide','须知']];
     const stop = active === 'today' ? link('#guide-signals','<span>⚠ 出现这些情况先停下</span>'+icon('forward'),'stop-strip') : '';
     dock.className = 'dock'; dock.hidden = false;
     dock.innerHTML = stop+'<nav class="tabbar" aria-label="主导航">'+items.map(pair => link('#'+pair[0],icon(pair[0])+'<span>'+pair[1]+'</span>',pair[0] === active ? 'tab active' : 'tab',pair[0] === active ? 'aria-current="page"' : '')).join('')+'</nav>';
@@ -288,6 +289,7 @@
     const toggle = btn('stats-toggle','<strong>访问统计：'+(on ? '开' : '关')+'</strong><span class="switch-knob" aria-hidden="true"></span>','switch-line','role="switch" aria-label="访问统计" aria-checked="'+on+'"');
     return '<section id="stats" class="panel"><h2>关于访问统计</h2><p>本站使用百度统计记录访问次数、访问时间、所在地区、设备类型和访问 IP 地址，用于了解本指导的使用情况。</p>'+
       '<p>功能使用次数按不含姓名的固定类别统计，包括开始或完成跟着做（部位和方法）、播放视频、选择的阶段与感受类别（如疼痛）、开始今日计划、勾选部位和点击复制。</p>'+
+      '<p>问答栏目只统计点击提问入口、展开哪条公开问答和使用搜索的次数，不发送搜索词、问卷链接或提交内容。</p>'+
       '<p>孩子的逐日打卡和感受记录、复制给康复师的文字只保存在本机，不上传给百度。</p>'+
       '<p class="micro">访问统计默认开启，可随时关闭。关闭不影响牵伸和打卡；重新开启只补记当前页面。</p>'+toggle+'</section>';
   }
@@ -295,7 +297,7 @@
     const button = main.querySelector('[data-action="stats-toggle"]');
     if (button && button.getAttribute('aria-checked') !== String(stats.allowed())) refresh(showGuide);
   }
-  function isStatsGuide(target) { return stats.available && target.page === 'guide' && target.anchor === 'stats'; }
+  function publicBeforeStage(target) { return target.page === 'qa' || (stats.available && target.page === 'guide' && target.anchor === 'stats'); }
   function showGuide() {
     if (!prefs.stage) {
       topbar('须知',{back:true}); dock.hidden = true;
@@ -303,7 +305,69 @@
       return;
     }
     topbar('须知'); navbar('guide');
-    main.innerHTML = '<div class="section-cap guide-nav"><h1>须知</h1>'+link('#guide-prefs',icon('adjust')+'设置','bar-link')+'</div><nav class="guide-jumps" aria-label="须知目录">'+link('#guide-principles','安全原则','chip')+link('#guide-signals','要警觉的信号','chip')+link('#guide-stages','分阶段','chip')+'</nav>'+guideCopy()+settingsBox()+statsNotice(false);
+    main.innerHTML = '<div class="section-cap guide-nav"><h1>须知</h1>'+link('#guide-prefs',icon('adjust')+'设置','bar-link')+'</div><nav class="guide-jumps" aria-label="须知目录">'+link('#guide-principles','安全原则','chip')+link('#guide-signals','要警觉的信号','chip')+link('#guide-stages','分阶段','chip')+link('#qa','问答','chip')+'</nav>'+guideCopy()+settingsBox()+statsNotice(false);
+  }
+  const faqRows = (window.DMD_FAQ || []).map((item,index) => ({
+    item:item, index:index, search:[item.q].concat(item.a.map(part => typeof part === 'string' ? part : part.label+'：'+part.text)).join('\n').toLowerCase()
+  })).sort((left,right) => Number(right.item.source === 'therapist')-Number(left.item.source === 'therapist') ||
+    (right.item.date || '').localeCompare(left.item.date || '') || left.index-right.index);
+  const faqById = new Map(faqRows.map(row => [row.item.id,row]));
+  const faqCategories = ['安全','频率与时长','坚持与配合','动作要领','支具与器械','其他'].filter(cat => faqRows.some(row => row.item.cat === cat));
+  const allQa = {category:'',query:''};
+  let qaFilter = allQa;
+  function askUrl() {
+    const value = (window.DMD_CONFIG || {}).askUrl;
+    if (typeof value !== 'string' || !/^https:\/\/[^/\\?#\s]/.test(value) || /[\s\\]/.test(value)) return '';
+    try { const url = new URL(value); return url.hostname && !url.username && !url.password ? value : ''; }
+    catch (error) { return ''; }
+  }
+  function askCard() {
+    const url = askUrl();
+    const button = url ? '<a class="primary wide" data-qa-ask href="'+esc(url)+'" target="_blank" rel="noopener" referrerpolicy="no-referrer">我要提问 / 提建议</a>' :
+      '<button class="primary wide" type="button" disabled>提问入口即将开放</button>';
+    return section('提问与建议',button+'<p class="qa-warning">这里不是实时回复。孩子牵伸后明显疼痛、肿胀，或尿色变成茶色、酱油色，请立即停止并就医，或直接联系孩子的康复师。</p>'+
+      '<p class="micro">请不要填写孩子的姓名、病历号等个人信息。</p>','qa-ask');
+  }
+  function faqCard(row) {
+    const item = row.item; const id = esc(item.id);
+    const answer = item.a.map(part => '<p>'+(typeof part === 'string' ? esc(part) : '<strong>'+esc(part.label)+'：</strong>'+esc(part.text))+'</p>').join('');
+    const source = item.source === 'therapist' ? '<span class="tag qa-therapist">康复师回复</span> '+esc(item.by)+' · <time>'+esc(item.date)+'</time>' :
+      '<span class="tag qa-guide">摘自本指导</span> '+esc(item.from);
+    return '<details class="qa-card" id="faq-'+id+'"><summary data-qa-id="'+id+'"><strong>'+esc(item.q)+'</strong>'+icon('down')+'</summary>'+
+      '<div class="qa-answer">'+answer+'<p class="qa-source micro">'+source+'</p></div></details>';
+  }
+  function matchesQa(row) {
+    return (!qaFilter.category || row.item.cat === qaFilter.category) && row.search.includes(qaFilter.query.trim().toLowerCase());
+  }
+  function updateQaResults() {
+    main.querySelectorAll('[data-action="qa-category"]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.value === qaFilter.category)));
+    let count = 0;
+    faqRows.forEach(row => {
+      const card = doc.getElementById('faq-'+row.item.id); const visible = matchesQa(row);
+      card.hidden = !visible; card.open = visible && row.item.id === route.id;
+      if (visible) count++;
+    });
+    textIfChanged('qa-status',count ? '共 '+count+' 条问答' : (faqRows.length ? '没有找到相关问答，可以点上面的按钮提问' : '康复师精选的问答会陆续放在这里'));
+  }
+  function changeQaFilter(category,query) {
+    if (category === qaFilter.category && query === qaFilter.query) return;
+    if (!qaFilter.query.trim() && query.trim()) stats.event('qa','search','');
+    qaFilter = {category:category,query:query};
+    if (route.id && !matchesQa(faqById.get(route.id))) go('#qa',true,null,true);
+    else updateQaResults();
+  }
+  function showQa() {
+    topbar('问答',route.id ? {back:true} : {}); navbar('qa');
+    if (!doc.getElementById('qa-search')) {
+      const chips = [''].concat(faqCategories).map(cat => btn('qa-category',esc(cat || '全部'),'chip','data-value="'+esc(cat)+'"')).join('');
+      main.innerHTML = titleBlock('家庭牵伸指导','问答','家长的提问由康复师挑选后统一回复，放在下面的精选问答里。')+askCard()+
+        '<section class="qa-featured" aria-labelledby="qa-heading"><h2 id="qa-heading">精选问答</h2><div class="qa-categories" role="group" aria-label="问答分类">'+chips+'</div>'+
+        '<label class="qa-label" for="qa-search">搜索问答</label><input id="qa-search" type="search" placeholder="输入问题或回答中的关键词" autocomplete="off" spellcheck="false">'+
+        '<p id="qa-status" class="micro" role="status" aria-live="polite"></p>'+faqRows.map(faqCard).join('')+'</section>'+
+        (!prefs.stage ? statsNotice(true) : '')+'<p class="source-note">精选问答为家庭康复训练参考，不能替代康复师的现场评估和指导。</p>';
+    }
+    const input = doc.getElementById('qa-search'); if (input.value !== qaFilter.query) input.value = qaFilter.query;
+    updateQaResults();
   }
   const entryTitle = entry => entry.id === 'timer' ? '独立计时' : zoneById[entry.id].title+'（'+zoneById[entry.id].methods[entry.method].tab+'）';
   function historyRows() {
@@ -421,9 +485,9 @@
   }
   function stopVideo() { main.querySelectorAll('video').forEach(video => video.pause()); }
   function stopTicks() { clearInterval(tickId); tickId = 0; }
-  function closeRun() {
+  function closeRun(keepSnapshot) {
     stopTicks(); hush(); releaseLock();
-    if (current && readLocal(storageKeys.timer).entry === current.key) { try { localStorage.removeItem(storageKeys.timer); } catch (error) {} }
+    if (!keepSnapshot && current && readLocal(storageKeys.timer).entry === current.key) { try { localStorage.removeItem(storageKeys.timer); } catch (error) {} }
     run = null;
   }
   function makeRun(id, method, queue) {
@@ -548,7 +612,8 @@
       (pain ? '<p class="pain-note">本次不计为完成。请联系孩子的康复师。</p>'+alertPanel() : (feel === 'mild' ? '<p class="zone-note">下次力度再轻一点</p>' : ''))+
       (!pain && run.queue && !next ? '<p class="complete-note">今天的重点部位已全部完成。</p>' : '');
     const following = next ? btn('next','下一个：'+esc(zoneById[next].title)+'（约 '+minutes(estimate(doseFor(next,selectedMethod(next))))+' 分钟）','primary wide') : '';
-    runnerFooter((pain ? '' : following)+btn('finish',run.queue ? '今天先到这里' : '返回','wide '+(!pain && next ? 'soft-button' : 'primary'))+(pain && next ? btn('next','下一个：'+esc(zoneById[next].title)+'（约 '+minutes(estimate(doseFor(next,selectedMethod(next))))+' 分钟）','soft-button wide','disabled aria-label="已因疼痛停止本次计划"') : ''));
+    const qaLink = pain ? '' : link('#qa','有疑问？去问答看看','bar-link qa-feedback-link');
+    runnerFooter(qaLink+(pain ? '' : following)+btn('finish',run.queue ? '今天先到这里' : '返回','wide '+(!pain && next ? 'soft-button' : 'primary'))+(pain && next ? btn('next','下一个：'+esc(zoneById[next].title)+'（约 '+minutes(estimate(doseFor(next,selectedMethod(next))))+' 分钟）','soft-button wide','disabled aria-label="已因疼痛停止本次计划"') : ''));
   }
   function saveFeeling(value) {
     if (!run || run.screen !== 'feeling' || run.feel || !Object.prototype.hasOwnProperty.call(labels,value)) return;
@@ -591,9 +656,13 @@
       return {page:page,id:id,method:index,hash:(page === 'zone' ? zoneHash : followHash)(id,index)};
     }
     if (hash === '#follow-timer') return {page:'follow',id:'timer',method:0,hash:hash};
+    if (hash.indexOf('#qa-') === 0) {
+      const id = hash.slice(4);
+      return faqById.has(id) ? {page:'qa',id:id,anchor:'faq-'+id,hash:hash} : {page:'qa',hash:'#qa'};
+    }
     const guide = /^#guide-(principles|signals|stages|prefs|stats)$/.exec(hash);
     if (guide) return {page:'guide',anchor:guide[1],hash:hash};
-    const page = /^#(today|zones|timer|guide|stage|history)$/.exec(hash);
+    const page = /^#(today|zones|timer|qa|guide|stage|history)$/.exec(hash);
     return page ? {page:page[1],hash:hash} : {page:'today',hash:todayHash};
   }
   function newEntry(hash,depth) { return {dmdMobile:1,key:Date.now().toString(36)+'-'+(++entrySeq),depth:depth,hash:hash}; }
@@ -611,13 +680,13 @@
     const chain = [todayHash];
     if (target.page === 'zone' || (target.page === 'follow' && target.id !== 'timer')) chain.push('#zones');
     if (target.page === 'follow') chain.push(target.id === 'timer' ? '#timer' : zoneHash(target.id,target.method));
-    if (target.anchor) chain.push('#guide');
+    if (target.anchor) chain.push(target.page === 'qa' ? '#qa' : '#guide');
     if (chain[chain.length-1] !== target.hash) chain.push(target.hash);
     chain.forEach((hash,depth) => writeEntry(newEntry(hash,depth),depth === 0));
   }
-  function position() { return {y:shell.classList.contains('full') ? main.scrollTop : window.pageYOffset,open:Array.from(main.querySelectorAll('details')).map(detail => detail.open)}; }
+  function position() { return {y:shell.classList.contains('full') ? main.scrollTop : window.pageYOffset,open:Array.from(main.querySelectorAll('details:not(.qa-card)')).map(detail => detail.open),qa:route && route.page === 'qa' ? qaFilter : null}; }
   function putPosition(pos) {
-    main.querySelectorAll('details').forEach((detail,index) => { if (pos && pos.open[index]) detail.open = true; });
+    main.querySelectorAll('details:not(.qa-card)').forEach((detail,index) => { if (pos && pos.open[index]) detail.open = true; });
     const offset = pos ? pos.y : 0;
     if (shell.classList.contains('full')) { main.scrollTop = offset; } else { window.scrollTo(0,offset); }
   }
@@ -633,7 +702,7 @@
     putPosition(pos);
   }
   function drawPage() {
-    const page = !prefs.stage && !isStatsGuide(route) ? 'stage' : route.page;
+    const page = !prefs.stage && !publicBeforeStage(route) ? 'stage' : route.page;
     const full = page === 'stage' || page === 'follow'; shell.classList.toggle('full',full); shell.dataset.page = page;
     main.classList.remove('paused','resting'); paintedDay = today();
     if (page === 'stage') showStage();
@@ -641,27 +710,37 @@
     if (page === 'zones') showZones();
     if (page === 'zone') showZone(route.id,route.method);
     if (page === 'timer') showTimer();
+    if (page === 'qa') showQa();
     if (page === 'guide') showGuide();
     if (page === 'history') showHistory();
     if (page === 'follow') { if (run.screen === 'prepare') prepareScreen(); else if (run.screen === 'active') activeScreen(); else feedbackScreen(); }
     stats.page(page,route.id);
-    if (storageProblem) main.insertAdjacentHTML('afterbegin','<p class="storage-warning">本机存储不可用，请勿依赖此页长期保存记录。</p>');
+    if (storageProblem && !main.querySelector('.storage-warning')) main.insertAdjacentHTML('afterbegin','<p class="storage-warning">本机存储不可用，请勿依赖此页长期保存记录。</p>');
   }
   function arrive(entry,queue,restorePosition) {
-    stopVideo(); if (run) closeRun(); current = entry; rememberSlot(); route = parseHash(entry.hash);
+    const previous = route; const pos = restorePosition === true ? positions[entry.key] : restorePosition;
+    stopVideo(); if (run) closeRun(entry.hash === '#qa' && run.screen === 'feeling' && (run.feel === 'ok' || run.feel === 'mild'));
+    current = entry; rememberSlot(); route = parseHash(entry.hash);
+    if (route.page === 'qa') {
+      qaFilter = pos && pos.qa ? pos.qa : (previous && previous.page === 'qa' ? qaFilter : allQa);
+      if (route.id && !matchesQa(faqById.get(route.id))) qaFilter = allQa;
+    }
     let recovered = false;
     if (prefs.stage && route.page === 'follow') { run = makeRun(route.id,route.method,queue || null); recovered = restoreRun(); requestLock(); }
     top.hidden = false; dock.hidden = true; main.classList.remove('enter'); drawPage();
     if (recovered && run.screen === 'active') {
       tickId = setInterval(tick,160); tick();
     }
-    const actualKey = current.key; const pos = restorePosition === true ? positions[actualKey] : restorePosition;
     putPosition(pos || null);
-    if (!pos && prefs.stage && route.anchor) {
+    if (!pos && (prefs.stage || publicBeforeStage(route)) && route.anchor) {
       const anchor = doc.getElementById(route.anchor); if (anchor) { const offset = window.pageYOffset+anchor.getBoundingClientRect().top-top.getBoundingClientRect().height-10; window.scrollTo(0,Math.max(0,offset)); }
     }
     if (!pos && !route.anchor) { void main.offsetWidth; main.classList.add('enter'); }
     if (route.anchor === 'signals' && !pos && prefs.stage) doc.getElementById('signals').focus({preventScroll:true});
+    if (route.page === 'qa' && route.id && (!previous || previous.page !== 'qa' || previous.id !== route.id)) {
+      if (!pos) doc.getElementById(route.anchor).querySelector('summary').focus({preventScroll:true});
+      stats.event('qa','expand',route.id);
+    }
   }
   function guardLeave(proceed) {
     if (!run || run.screen !== 'active') { proceed(); return; }
@@ -713,6 +792,7 @@
     const action = button.dataset.action; const id = button.dataset.id; const value = button.dataset.value;
     const delta = Number(button.dataset.delta); const index = Number(button.dataset.index);
     if (action === 'back' || action === 'finish') { back(); return; }
+    if (action === 'qa-category') { changeQaFilter(value,qaFilter.query); return; }
     if (action === 'stats-toggle' && stats.available) {
       const on = button.getAttribute('aria-checked') === 'false';
       const saved = stats.setEnabled(on);
@@ -812,7 +892,7 @@
     const mediaQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
     if (mediaQuery && mediaQuery.addListener) mediaQuery.addListener(applyTheme);
     const target = parseHash(location.hash); seed(target);
-    if (!prefs.stage && target.page !== 'stage' && !isStatsGuide(target)) { const stageEntry = newEntry('#stage',history.state.depth+1); writeEntry(stageEntry,false); }
+    if (!prefs.stage && target.page !== 'stage' && !publicBeforeStage(target)) { const stageEntry = newEntry('#stage',history.state.depth+1); writeEntry(stageEntry,false); }
     arrive(history.state,null,false); refreshDate(); localZh();
     if (stats.available) window.addEventListener('storage',syncStatsToggle);
     window.addEventListener('popstate',browserNav); window.addEventListener('hashchange',browserNav);
@@ -826,11 +906,22 @@
     doc.addEventListener('click', event => {
       if (sheetRequest || afterRestore) { event.preventDefault(); return; }
       const element = event.target.nodeType === 1 ? event.target : event.target.parentElement;
+      if (element.closest('a[data-qa-ask]')) { stats.event('qa','ask','qa-page'); return; }
+      const question = element.closest('summary[data-qa-id]');
+      if (question) {
+        event.preventDefault(); const id = question.dataset.qaId;
+        if (route.id === id) back(); else go('#qa-'+id,Boolean(route.id));
+        return;
+      }
       const button = element.closest('button[data-action]'); if (button && !button.disabled) { handleAction(button); return; }
       const anchor = element.closest('a[data-nav]');
       if (anchor) { if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; event.preventDefault(); go(anchor.getAttribute('href')); return; }
       const card = element.closest('.focus-card'); if (card && !element.closest('button,select,label')) go(card.querySelector('a').getAttribute('href'));
     });
+    function searchQa(event) {
+      if (event.target.id === 'qa-search' && !event.isComposing) changeQaFilter(qaFilter.category,event.target.value);
+    }
+    main.addEventListener('input',searchQa); main.addEventListener('compositionend',searchQa);
     main.addEventListener('play', event => {
       if (event.target.tagName !== 'VIDEO') return;
       stats.event('video','play',event.target.dataset.videoKey);

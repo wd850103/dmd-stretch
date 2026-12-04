@@ -11,7 +11,8 @@
   const available = /^[\da-f]{32}$/i.test(siteId) && /^https?:$/.test(loc.protocol) && !localHost;
   const directory = loc.pathname.slice(0, loc.pathname.lastIndexOf('/') + 1);
   const optOutKey = 'dmd.mobile.v1.tongji-optout';
-  const pages = new Set(['today','zones','timer','guide','history','stage']);
+  const pages = new Set(['today','zones','timer','qa','guide','history','stage']);
+  const faqIds = new Set((win.DMD_FAQ || []).map(item => item.id));
   const zones = DATA.filter(zone => zone.kind === 'zone');
   const zoneIds = new Set(zones.map(zone => zone.id));
   const methods = new Set();
@@ -113,6 +114,8 @@
       case 'video':   valid = action === 'play' && videos.has(label); break;
       case 'session': valid = action === 'start' && /^[1-7]$/.test(label) && Number(label) <= zones.length; break;
       case 'history': valid = action === 'copy' && label === ''; break;
+      case 'qa':      valid = (action === 'ask' && label === 'qa-page') ||
+                              (action === 'expand' && faqIds.has(label)) || (action === 'search' && label === ''); break;
       case 'mark':    valid = action === 'done' && zoneIds.has(label); break;
     }
     if (valid) send(['_trackEvent', category, action, label]);

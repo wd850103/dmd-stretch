@@ -20,7 +20,7 @@ verify(style && style[1].trim() === read('app/style.css').trim().replace(/<\/sty
 verify(!/<link\b[^>]*\brel="stylesheet"/i.test(head),'仍在加载外部样式。');
 
 const scripts = Array.from(html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi));
-const scriptNames = ['config.js','data.js','stats.js','app.js'];
+const scriptNames = ['config.js','data.js','faq.js','stats.js','app.js'];
 scriptNames.forEach((name,index) => {
   const script = scripts[index];
   verify(script && !script[1].trim() && script.index > html.indexOf('<body>'),'脚本缺失、外链或位置错误：'+name);
